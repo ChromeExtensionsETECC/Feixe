@@ -120,7 +120,7 @@ async function atualizacao({ n, cenario, menu, ajustar, conferir, foto }) {
     await cenario("atualização: interrompida e com a tela fechada, tenta de novo e termina com as ferramentas ligadas", async () => {
       let falhar = true;
       const gravaNode = ({ id, c, dado }, responder) => {
-        if (falhar && c === "nucleo/menu.js") return responder(`__gravou(${id}, "disco cheio")`);
+        if (falhar && c === "nucleo/menu.js") return setTimeout(() => responder(`__gravou(${id}, "disco cheio")`), 2500);
         fs.mkdirSync(path.dirname(path.join(n.ext, c)), { recursive: true });
         fs.writeFileSync(path.join(n.ext, c), dado, "base64");
         responder(`__gravou(${id})`);
@@ -133,7 +133,12 @@ async function atualizacao({ n, cenario, menu, ajustar, conferir, foto }) {
         return t;
       };
       const p = await abrirEClicar();
+      assert.ok(await p.ate(`/^[1-9]\\d?%$/.test(document.getElementById("porcento")?.textContent)`, 4000), "não mostrou o percentual");
+      const barra = "(() => { const i = document.querySelector('#progresso i'); return Math.abs(i.firstChild.offsetWidth / i.offsetWidth * 100 - parseInt(document.getElementById('porcento').textContent)); })()";
+      await foto(p, "atualizar-gravando");
+      assert.ok(await p.ate(barra + " <= 2", 2000), "a barra não acompanha o percentual: " + (await p.ler(barra)));
       assert.ok(await p.ate(`/interrompida/.test(${texto("mensagem")})`), await p.ler(texto("mensagem")));
+      assert.equal(await p.ler("document.getElementById('passos').hidden || !document.getElementById('andamento').hidden"), false); // volta aos passos
       assert.match(instalada("manifest.json"), /"version": "1\.0\.0"/);
       await foto(p, "atualizar-interrompida");
       await p.fechar();

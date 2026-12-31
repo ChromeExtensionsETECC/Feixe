@@ -145,7 +145,8 @@ Apaga de uma vez os aparelhos off-line do AX2, AX3 e WS.
 3. Clique em **Atualizar agora**.
    - **Na primeira vez**, escolha a pasta instalada, `C:\Extensoes\Feixe`, e permita a edição.
    - Nas próximas, a pasta já fica lembrada. Se o navegador pedir, permita de novo.
-4. Espere a tela **Atualizada para a versão…** e aperte <kbd>F5</kbd> nas páginas de trabalho.
+4. A tela mostra o andamento em porcentagem. Não feche a página.
+5. Espere a tela **Atualizada para a versão…** e aperte <kbd>F5</kbd> nas páginas de trabalho.
 
 <p><img src="../marca/readme/manual-tela-atualizar.svg" alt="Tela de atualização: versão 1.0.1 disponível, versão instalada 1.0.0 e o botão Atualizar agora." width="100%"></p>
 

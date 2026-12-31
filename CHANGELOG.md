@@ -2,17 +2,23 @@
 
 Uma linha por mudança que o operador percebe. A versão mais nova fica em cima.
 
-## 1.1.0 (ainda não liberada)
+## 1.2.0 (em piloto)
+
+- **Visual novo** na tela de ferramentas, na atualização e nas opções. Abertas em aba, elas ficam no centro da página.
+- Cada ferramenta tem a sua fibra na tela de ferramentas: acesa é ligada, apagada é desligada. As chaves ganharam animação.
+- A atualização mostra o andamento em **porcentagem**.
+
+## 1.1.0 (em piloto)
 
 - **O.S. Rápido 0.23.0:** O.S. de ponto adicional, mudança de endereço, mudança de cômodo e reparo de TV. Clique na aba **O.S.** para escolher o tipo.
 - A tela do O.S. Rápido pode ser redimensionada ou aberta em janela própria.
 
-## 1.0.1 (ainda não liberada)
+## 1.0.1 (em piloto)
 
 - Se a atualização já estiver em andamento em outra aba, a tela avisa em vez de gravar junto.
 - O leitor de tela passa a anunciar o resultado da atualização.
 
-## 1.0.0 (ainda não liberada)
+## 1.0.0 (em piloto)
 
 - O.S. Rápido 0.22.0, MK Atalhos 1.0.0, Huggy Modern UI 1.2.0 e SIP Agent Booster 0.8.1 em uma só extensão.
 - Limpeza de roteador Huawei separada do O.S. Rápido.

@@ -1,0 +1,82 @@
+/* Comum às telas da Feixe: cores, chave de ligar, barra "Ferramentas" e telas de opções.
+   A tela de atualização não usa este arquivo: ela vive inteira em atualizador.js. */
+:root { --f-vermelho: #e30613; --f-luz: #ff4a55; --f-fundo: #0a0a0b; --f-painel: #141416; --f-linha: #2b2b30; --f-borda: #77777f; --f-texto: #f6f6f7; --f-apoio: #b4b4bb; --f-fonte: "Red Hat Display", Poppins, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+
+/* ---------- chave de ligar e desligar ----------
+   A luz corre pela chave como em uma fibra. Só há animação depois do primeiro toque (html.pronta):
+   ao abrir a tela, as chaves já aparecem na posição certa. */
+button[role=switch], .sw input + span, .switch input + i, .cfg-chk input[type=checkbox] {
+  appearance: none; box-sizing: border-box; flex: none; position: relative; display: block; width: 46px; height: 26px; margin: 0; padding: 0; border: 0; border-radius: 13px; cursor: pointer;
+  background: linear-gradient(90deg, #b9040f, var(--f-vermelho) 55%, #f52a37) no-repeat 0 / 0% 100% #26262b;
+  box-shadow: inset 0 0 0 1px var(--f-borda); transition: none;
+}
+button[role=switch]::after, .sw input + span::after, .switch input + i::after, .cfg-chk input[type=checkbox]::after {
+  content: ""; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; border-radius: 9px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .5); transform: none; transition: none;
+}
+button[role=switch][aria-checked=true], .sw input:checked + span, .switch input:checked + i, .cfg-chk input[type=checkbox]:checked { background: linear-gradient(90deg, #b9040f, var(--f-vermelho) 55%, #f52a37) no-repeat 0 / 100% 100% #26262b; box-shadow: inset 0 0 0 1px transparent; }
+button[role=switch][aria-checked=true]::after, .sw input:checked + span::after, .switch input:checked + i::after, .cfg-chk input[type=checkbox]:checked::after { transform: translateX(20px); }
+
+/* apertada: o botão estica para o lado aonde vai */
+button[role=switch]:active::after, .sw input:active + span::after, .switch:active input + i::after, .cfg-chk input[type=checkbox]:active::after { width: 24px; }
+button[role=switch][aria-checked=true]:active::after, .sw input:checked:active + span::after, .switch:active input:checked + i::after, .cfg-chk input[type=checkbox]:checked:active::after { transform: translateX(14px); }
+
+.pronta button[role=switch], .pronta .sw input + span, .pronta .switch input + i, .pronta .cfg-chk input[type=checkbox] { transition: background-size .32s cubic-bezier(.3, .7, .3, 1), box-shadow .2s; }
+.pronta button[role=switch]::after, .pronta .sw input + span::after, .pronta .switch input + i::after, .pronta .cfg-chk input[type=checkbox]::after { transition: transform .38s cubic-bezier(.3, 1.5, .5, 1), width .16s; }
+/* clarão ao ligar, uma vez */
+button[role=switch].acendeu::after, .sw input.acendeu + span::after, .switch input.acendeu + i::after, .cfg-chk input.acendeu::after { animation: f-clarao .6s .12s ease-out; }
+@keyframes f-clarao { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .75); } 100% { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0); } }
+
+button[role=switch]:focus-visible, .sw input:focus-visible + span, .switch input:focus-visible + i, .cfg-chk input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+button[role=switch]:disabled { opacity: .5; cursor: default; }
+
+/* ---------- barra "Ferramentas", no topo das opções ---------- */
+#feixe-voltar { display: flex; align-items: center; gap: 8px; padding: 10px max(16px, calc(50% - var(--f-largura, 560px) / 2 + 16px)); border-bottom: 1px solid var(--f-linha); background: var(--f-fundo); color: var(--f-texto); font: 600 13px/1.4 var(--f-fonte); text-decoration: none; }
+#feixe-voltar svg { width: 16px; height: 16px; fill: none; stroke: var(--f-luz); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+#feixe-voltar:hover svg { transform: translateX(-3px); }
+#feixe-voltar:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+#feixe-voltar span { margin-left: auto; color: var(--f-luz); }
+
+/* ---------- opções abertas em aba: no centro da página ---------- */
+/* o tamanho guardado e a alça do O.S. Rápido valem só para a tela do ícone */
+.em-aba.tela-os body { width: min(100%, 560px) !important; margin: 0 auto; }
+.em-aba.tela-os main { height: auto !important; }
+.em-aba.tela-os #alca { display: none; }
+.em-aba.tela-mk body { width: min(100%, 600px); margin: 0 auto; }
+.em-aba.tela-os #feixe-voltar, .em-aba.tela-mk #feixe-voltar { padding-inline: 16px; }
+.em-aba.tela-mk #feixe-voltar { border: 0; }
+
+/* ---------- O.S. Rápido: as cores continuam sendo as do tema escolhido lá ---------- */
+.cfg-chk { align-items: center !important; justify-content: space-between; flex-direction: row-reverse; gap: 14px !important; margin-bottom: 0 !important; padding: 7px 0; }
+
+/* ---------- MK Atalhos ---------- */
+.tela-mk { --bg: var(--f-fundo); --card: var(--f-painel); --fg: var(--f-texto); --muted: var(--f-apoio); --border: var(--f-linha); --field: #0e0e10; --accent: var(--f-luz); --accent-fg: #fff; --head-from: var(--f-fundo); --head-to: var(--f-fundo); --head-fg: var(--f-texto); color-scheme: dark; }
+.tela-mk body { font: 13.5px/1.45 var(--f-fonte); }
+.tela-mk header { gap: 14px; padding: 20px 16px 8px; border: 0; background: none; }
+.tela-mk header img { content: url("/icons/ferramentas/mk-atalhos.svg"); width: 44px; height: 44px; padding: 0; border-radius: 11px; background: none; }
+.tela-mk h1 { font-size: 20px; letter-spacing: -.01em; }
+.tela-mk header p { color: var(--f-apoio); font-size: 13px; opacity: 1; }
+.tela-mk section { padding: 16px; border-radius: 14px; }
+.tela-mk h2 { font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--f-texto); }
+.tela-mk .campo small, .tela-mk .dica, .tela-mk footer { font-size: 12.5px; }
+
+/* ---------- SIP Agent Booster ---------- */
+.tela-sip { --f-largura: 728px; --navy: #3a3a41; --navy2: var(--f-fundo); --orange: var(--f-vermelho); --bg: var(--f-fundo); --card: var(--f-painel); --ink: var(--f-texto); --mut: var(--f-apoio); --line: var(--f-linha); --field: #0e0e10; --ok: #4ade80; --ring: rgba(255, 74, 85, .28); --shadow: none; color-scheme: dark; }
+.tela-sip body { font-family: var(--f-fonte); }
+.tela-sip .top { background: none; }
+.tela-sip .top::before, .tela-sip .top::after, .tela-sip .brand img.logo, .tela-sip .card h2 i { display: none; }
+.tela-sip .top-in { padding: 24px 20px 32px; }
+.tela-sip .ext-ico { content: url("/icons/ferramentas/sip-booster.svg"); width: 48px; height: 48px; border-radius: 12px; box-shadow: none; }
+.tela-sip .brand h1 { font-size: 22px; }
+.tela-sip .brand p { color: var(--f-apoio); font-size: 13.5px; }
+.tela-sip .ver { align-self: center; border-color: var(--f-linha); background: none; color: var(--f-apoio); }
+.tela-sip .card h2 { font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--f-texto); }
+.tela-sip details.card summary:hover h2 { color: var(--f-luz); }
+.tela-sip .pad b { background: #4a4a53; box-shadow: none; }
+.tela-sip .shape:hover .box { border-color: var(--f-borda); }
+.tela-sip .shape input:checked + .box { box-shadow: 0 0 0 4px rgba(227, 6, 19, .2); }
+.tela-sip .sw { width: 46px; }
+.tela-sip #save { background: var(--f-vermelho); box-shadow: none; white-space: nowrap; }
+.tela-sip #save:hover { box-shadow: none; filter: brightness(1.12); }
+.tela-sip #save:focus-visible, .tela-mk button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }

@@ -175,30 +175,62 @@
 // Tela (nucleo/atualizar.html). O menu e o background também carregam este arquivo, mas não chegam aqui.
 if (typeof document !== "undefined" && location.pathname === "/nucleo/atualizar.html") {
   document.head.append(Object.assign(document.createElement("style"), { textContent: `
-:root { --vermelho: #e30613; --apoio: #b4b4bb; --texto: #f4f4f5; color-scheme: dark; }
+:root { --vermelho: #e30613; --linha: #2b2b30; --apoio: #b4b4bb; --texto: #f6f6f7; color-scheme: dark; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: #0a0a0b; color: var(--texto); font: 14px/1.45 "Red Hat Display", Poppins, "Segoe UI", system-ui, sans-serif; }
-:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-main { max-width: 600px; margin: 0 auto; padding: 40px 20px; font-size: 16px; }
-h1 { margin: 28px 0 4px; font-size: 24px; line-height: 1.25; }
+body { display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 24px; background: #0a0a0b; color: var(--texto); font: 15.5px/1.5 "Red Hat Display", Poppins, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+main { width: min(100%, 580px); padding: 44px 48px 28px; border: 1px solid var(--linha); border-radius: 24px; background: #0e0e10; text-align: center; }
+@media (max-width: 520px) { main { padding: 32px 22px 22px; } }
+
+#simbolo { display: block; width: 92px; height: 100px; margin: 0 auto 24px; fill: none; stroke-width: 8.4; stroke-linecap: round; }
+#simbolo circle { fill: #fff; }
+#simbolo .pulso { stroke: #fff; stroke-width: 3; stroke-dasharray: .16 1.4; stroke-dashoffset: .2; opacity: 0; }
+[data-estado=trabalhando] .pulso { opacity: .9; animation: correr 1.5s calc(var(--i) * .14s) cubic-bezier(.45, .1, .5, 1) infinite; }
+@keyframes correr { from { stroke-dashoffset: .2; } 80%, to { stroke-dashoffset: -1.05; } }
+
+h1 { margin: 0; font-size: 28px; line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
 main p { margin: 0 0 16px; }
-#versoes { color: var(--apoio); }
-main ul, main ol { margin: 0 0 20px; border: 0; padding: 0; }
-main li { display: list-item; list-style: disc; margin-left: 20px; padding: 4px 0; }
-main ol li { list-style: decimal; }
-main li + li { border: 0; }
-button:not([role]) { margin: 0 8px 16px 0; padding: 10px 16px; border: 1px solid #77777f; border-radius: 8px; background: #1c1c20; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-button.principal:not([role]) { border-color: var(--vermelho); background: var(--vermelho); }
-button:disabled { opacity: .5; cursor: default; }
-progress { display: block; width: 100%; height: 8px; margin-bottom: 12px; accent-color: var(--vermelho); }
-#mensagem { min-height: 24px; }
-#mensagem.erro { color: #ff8a92; font-size: inherit; }
-main a { color: var(--texto); }
+#versoes { margin: 8px 0 26px; color: var(--apoio); font-variant-numeric: tabular-nums; }
+main ul, main ol { margin: 0 0 26px; padding: 0; list-style: none; text-align: left; }
+main li { position: relative; padding: 13px 0 13px 28px; border-top: 1px solid var(--linha); }
+main li:last-of-type { border-bottom: 1px solid var(--linha); }
+main ul li::before { content: ""; position: absolute; left: 4px; top: 21px; width: 8px; height: 8px; border-radius: 50%; background: var(--vermelho); }
+main ol { counter-reset: passo; }
+main ol li { counter-increment: passo; padding-left: 40px; }
+main ol li::before { content: counter(passo); position: absolute; left: 0; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: var(--vermelho); color: #fff; font-size: 14px; font-weight: 700; line-height: 26px; text-align: center; }
+#liberar p { color: var(--apoio); }
+#liberar p strong { color: var(--texto); }
+
+button { margin: 0 4px 16px; padding: 12px 22px; border: 1px solid #77777f; border-radius: 10px; background: transparent; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .15s, transform .1s; }
+button:hover { background: #26262b; }
+button:active { transform: scale(.98); }
+button.principal { border-color: var(--vermelho); background: var(--vermelho); }
+button.principal:hover { background: #f0101e; }
+button:disabled { opacity: .5; cursor: default; transform: none; }
+
+/* andamento: o feixe se acende da esquerda para a direita, com a luz na ponta de cada fibra */
+#andamento { margin: 4px 0 20px; }
+#porcento { display: block; margin-bottom: 14px; font-size: 60px; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+#progresso { display: grid; gap: 5px; }
+#progresso i { height: 5px; border-radius: 3px; background: #26262b; }
+#progresso b { display: block; position: relative; width: 0; min-width: 5px; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c20410, #f0101e 55%, #ff4a55); transition: width .15s linear; }
+#progresso b::after { content: ""; position: absolute; right: 0; top: 0; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 1px #ff4a55; }
+
+#mensagem { min-height: 24px; text-wrap: balance; }
+#mensagem.erro { color: #ff8a92; }
+#voltar { display: inline-block; padding: 4px 8px; color: var(--apoio); font-size: 14.5px; text-underline-offset: 4px; }
+#voltar:hover { color: var(--texto); }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } [data-estado] .pulso { opacity: 0; } }
 ` }));
+  const FIBRAS = ["M30 108V58A34 34 0 0 1 64 24H99", "M41 108V58A23 23 0 0 1 64 35H105", "M52 108V58A12 12 0 0 1 64 46H96", "M63 108V91A23 23 0 0 1 86 68H98", "M74 108V91A12 12 0 0 1 86 79H104"];
+  const PONTAS = [[99, 24], [105, 35], [96, 46], [98, 68], [104, 79]];
   document.body.innerHTML = `
-  <main>
-    <img src="../icons/logo.svg" alt="" height="36">
+  <main data-estado="trabalhando">
+    <svg id="simbolo" viewBox="24 18 88 96" aria-hidden="true">
+      <defs><linearGradient id="luz" gradientUnits="userSpaceOnUse" x1="30" y1="112" x2="106" y2="24"><stop offset="0" stop-color="#c20410"/><stop offset=".55" stop-color="#f0101e"/><stop offset="1" stop-color="#ff4a55"/></linearGradient></defs>
+      ${FIBRAS.map((d, i) => `<path d="${d}" stroke="url(#luz)"/><path class="pulso" pathLength="1" d="${d}" style="--i:${i}"/><circle cx="${PONTAS[i][0]}" cy="${PONTAS[i][1]}" r="2.7"/>`).join("")}
+    </svg>
     <h1 id="titulo" aria-live="polite">Conferindo a versão…</h1>
     <p id="versoes"></p>
 
@@ -225,9 +257,12 @@ main a { color: var(--texto); }
     </section>
     <button id="conferir" hidden>Verificar de novo</button>
 
-    <progress id="progresso" max="1" value="0" aria-label="Progresso da atualização" hidden></progress>
+    <div id="andamento" hidden>
+      <strong id="porcento" aria-hidden="true">0%</strong>
+      <div id="progresso" role="progressbar" aria-label="Progresso da atualização" aria-valuemin="0" aria-valuemax="100">${"<i><b></b></i>".repeat(5)}</div>
+    </div>
     <p id="mensagem" role="status"></p>
-    <p><a href="menu.html?lista=1">‹ Ferramentas</a></p>
+    <a id="voltar" href="menu.html?lista=1">‹ Ferramentas</a>
   </main>`;
 
   const { banco } = PastaLembrada;
@@ -241,8 +276,20 @@ main a { color: var(--texto); }
     $("mensagem").classList.toggle("erro", erro);
   }
 
+  // conferindo e gravando, a luz corre pelo símbolo
+  const estado = (e) => { document.querySelector("main").dataset.estado = e; };
+
+  // As cinco fibras andam em ritmos um pouco diferentes e chegam juntas ao fim. O número é o andamento exato.
+  function progredir(p) {
+    const inteiro = Math.floor(p * 100);
+    $("porcento").textContent = inteiro + "%";
+    $("progresso").setAttribute("aria-valuenow", inteiro);
+    [1, 1.18, 1.06, 1.28, 1.12].forEach((e, i) => { $("progresso").children[i].firstChild.style.width = p ** e * 100 + "%"; });
+  }
+
   // Sem acesso a pastas não há como atualizar. No Brave a própria pessoa libera; fora dele, é bloqueio da empresa ou do computador.
   function mostrarBloqueio() {
+    estado("parado");
     if (navigator.brave) {
       $("titulo").textContent = "Libere a atualização no Brave";
       $("liberar").hidden = false;
@@ -255,16 +302,19 @@ main a { color: var(--texto); }
   async function conferir() {
     $("conferir").hidden = true;
     dizer("");
+    estado("trabalhando");
     let info;
     try {
       info = await Origem.conferir(chrome);
     } catch (e) {
+      estado("parado");
       $("titulo").textContent = "Não foi possível verificar a versão";
       $("conferir").hidden = false;
       dizer("Confira a internet e tente de novo. Se continuar, avise a Supervisão.", true);
       return;
     }
     const nova = Origem.nova(info, INSTALADA);
+    estado("parado");
     $("titulo").textContent = nova ? `Versão ${nova} disponível` : `A ${NOME} está atualizada`;
     if (!nova) return;
     $("primeira").hidden = !!lembrada;
@@ -299,22 +349,27 @@ main a { color: var(--texto); }
       // Duas abas gravando juntas misturariam os arquivos.
       await navigator.locks.request("etecc-atualizacao", { ifAvailable: true }, async (vez) => {
         if (!vez) throw new Error("Já há uma atualização em andamento em outra aba.");
+        $("passos").hidden = true;
+        estado("trabalhando");
         dizer("Baixando a versão nova…");
         const arquivos = await Pacote.abrir(await baixar());
         const { versao } = Pacote.validar(arquivos, INSTALADA);
         dizer("Gravando os arquivos. Não feche esta página.");
-        $("progresso").hidden = false;
+        progredir(0);
+        $("andamento").hidden = false;
         await Gravador.gravar({
           pasta, arquivos, versao, nome: NOME,
           lerInstalado: async (c) => (await fetch(chrome.runtime.getURL(c), { cache: "no-store" })).text(),
-          aoProgresso: (p) => { $("progresso").value = p; },
+          aoProgresso: progredir,
         });
         await banco("readwrite", (s) => s.put(pasta, "pasta")).catch(() => {}); // sem isso, só pergunta a pasta de novo
         await chrome.storage.local.set({ "etecc:atualizando": INSTALADA });
       });
       chrome.runtime.reload(); // fecha esta tela; o background reabre com o resultado
     } catch (e) {
-      $("progresso").hidden = true;
+      estado("parado");
+      $("andamento").hidden = true;
+      $("passos").hidden = false;
       if (e.name === "AbortError") dizer("Nenhuma pasta escolhida. Nada foi alterado.");
       else if (e.name === "NotAllowedError") dizer("O navegador não recebeu permissão para editar a pasta. Clique em “Atualizar agora” e permita a edição.", true);
       else dizer(e.message, true);
@@ -332,6 +387,7 @@ main a { color: var(--texto); }
     document.title = `Atualização da ${NOME}`;
     $("versoes").textContent = `Versão instalada: ${INSTALADA}`;
     if (veioDe) {
+      estado("parado");
       const mudou = Pacote.comparar(INSTALADA, veioDe) > 0;
       $("titulo").textContent = mudou ? `Atualizada para a versão ${INSTALADA}` : "A versão não mudou";
       dizer(mudou ? "Aperte F5 nas páginas de trabalho que já estavam abertas." : "Os arquivos foram gravados, mas o navegador continua na versão anterior. Avise a Supervisão.", !mudou);

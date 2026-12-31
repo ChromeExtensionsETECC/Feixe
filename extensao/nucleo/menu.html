@@ -3,22 +3,26 @@
 <head>
 <meta charset="utf-8">
 <title>Feixe</title>
+<link rel="stylesheet" href="telas.css">
 <link rel="stylesheet" href="menu.css">
 </head>
 <body>
-  <header>
-    <img src="../icons/logo.svg" alt="" height="30">
-    <span id="versao"></span>
-  </header>
-  <main>
-    <p id="inicio">Escolha as ferramentas que você quer usar.</p>
-    <ul id="lista"></ul>
-  </main>
-  <p id="aviso" role="status"></p>
-  <footer>
-    <span id="situacao" role="status"></span>
-    <button id="verificar" type="button">Verificar agora</button>
-  </footer>
+  <div id="painel">
+    <header>
+      <img src="../icons/logo.svg" alt="Feixe" height="32">
+      <span id="versao"></span>
+    </header>
+    <h1 id="inicio">Escolha as ferramentas que você quer usar</h1>
+    <main>
+      <svg id="fibras" aria-hidden="true"></svg>
+      <ul id="lista"></ul>
+      <p id="aviso" role="status"></p>
+    </main>
+    <footer>
+      <span id="situacao" role="status"></span>
+      <button id="verificar" type="button">Verificar agora</button>
+    </footer>
+  </div>
   <script src="catalogo.js"></script>
   <script src="registro.js"></script>
   <script src="destino.js"></script>
