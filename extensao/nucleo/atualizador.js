@@ -199,7 +199,7 @@ main a { color: var(--texto); }
   document.body.innerHTML = `
   <main>
     <img src="../icons/logo.svg" alt="" height="36">
-    <h1 id="titulo">Conferindo a versão…</h1>
+    <h1 id="titulo" aria-live="polite">Conferindo a versão…</h1>
     <p id="versoes"></p>
 
     <section id="liberar" hidden>
@@ -296,18 +296,22 @@ main a { color: var(--texto); }
     dizer("");
     try {
       const pasta = await obterPasta(outra);
-      dizer("Baixando a versão nova…");
-      const arquivos = await Pacote.abrir(await baixar());
-      const { versao } = Pacote.validar(arquivos, INSTALADA);
-      dizer("Gravando os arquivos. Não feche esta página.");
-      $("progresso").hidden = false;
-      await Gravador.gravar({
-        pasta, arquivos, versao, nome: NOME,
-        lerInstalado: async (c) => (await fetch(chrome.runtime.getURL(c), { cache: "no-store" })).text(),
-        aoProgresso: (p) => { $("progresso").value = p; },
+      // Duas abas gravando juntas misturariam os arquivos.
+      await navigator.locks.request("etecc-atualizacao", { ifAvailable: true }, async (vez) => {
+        if (!vez) throw new Error("Já há uma atualização em andamento em outra aba.");
+        dizer("Baixando a versão nova…");
+        const arquivos = await Pacote.abrir(await baixar());
+        const { versao } = Pacote.validar(arquivos, INSTALADA);
+        dizer("Gravando os arquivos. Não feche esta página.");
+        $("progresso").hidden = false;
+        await Gravador.gravar({
+          pasta, arquivos, versao, nome: NOME,
+          lerInstalado: async (c) => (await fetch(chrome.runtime.getURL(c), { cache: "no-store" })).text(),
+          aoProgresso: (p) => { $("progresso").value = p; },
+        });
+        await banco("readwrite", (s) => s.put(pasta, "pasta")).catch(() => {}); // sem isso, só pergunta a pasta de novo
+        await chrome.storage.local.set({ "etecc:atualizando": INSTALADA });
       });
-      await banco("readwrite", (s) => s.put(pasta, "pasta")).catch(() => {}); // sem isso, só pergunta a pasta de novo
-      await chrome.storage.local.set({ "etecc:atualizando": INSTALADA });
       chrome.runtime.reload(); // fecha esta tela; o background reabre com o resultado
     } catch (e) {
       $("progresso").hidden = true;

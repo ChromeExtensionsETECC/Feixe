@@ -95,6 +95,18 @@ async function atualizacao({ n, cenario, menu, ajustar, conferir, foto }) {
       await q.fechar();
       assert.match(instalada("manifest.json"), /"version": "1\.0\.0"/);
     });
+    await cenario("atualização: já em andamento em outra aba, avisa em vez de gravar junto", async () => {
+      const escritas = [], a = await tela({ rede: github("1.0.1") });
+      const b = await tela({ rede: github("1.0.1"), ligacoes: { gravaNode: (d) => escritas.push(d.c) } });
+      assert.ok(await b.ate("!document.getElementById('passos').hidden"));
+      assert.equal(await b.ler("document.getElementById('titulo').getAttribute('role') === null && document.getElementById('titulo').getAttribute('aria-live')"), "polite"); // leitor de tela ouve a versão nova
+      await a.ler("new Promise((ok) => { navigator.locks.request('etecc-atualizacao', () => { ok(1); return new Promise(() => {}); }); })");
+      await b.ler(PASTA_INSTALADA);
+      await b.clicar("#atualizar");
+      assert.ok(await b.ate(`/em andamento em outra aba/.test(${texto("mensagem")})`), await b.ler(texto("mensagem")));
+      assert.deepEqual(escritas, []);
+      await a.fechar(); await b.fechar();
+    });
     await cenario("atualização: pacote com defeito não toca na pasta", async () => {
       const escritas = [];
       const p = await tela({ rede: github("1.0.1", zip.subarray(0, zip.length / 2)), ligacoes: { gravaNode: (d) => escritas.push(d.c) } });

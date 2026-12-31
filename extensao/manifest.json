@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Feixe",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimum_chrome_version": "116",
   "description": "As ferramentas do Suporte Interno ETECC em uma só extensão: ligue apenas as que você usa.",
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },

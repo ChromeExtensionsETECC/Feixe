@@ -2,6 +2,11 @@
 
 Uma linha por mudança que o operador percebe. A versão mais nova fica em cima.
 
+## 1.0.1 (ainda não liberada)
+
+- Se a atualização já estiver em andamento em outra aba, a tela avisa em vez de gravar junto.
+- O leitor de tela passa a anunciar o resultado da atualização.
+
 ## 1.0.0 (ainda não liberada)
 
 - O.S. Rápido 0.22.0, MK Atalhos 1.0.0, Huggy Modern UI 1.2.0 e SIP Agent Booster 0.8.1 em uma só extensão.
