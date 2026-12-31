@@ -2,6 +2,11 @@
 
 Uma linha por mudança que o operador percebe. A versão mais nova fica em cima.
 
+## 1.1.0 (ainda não liberada)
+
+- **O.S. Rápido 0.23.0:** O.S. de ponto adicional, mudança de endereço, mudança de cômodo e reparo de TV. Clique na aba **O.S.** para escolher o tipo.
+- A tela do O.S. Rápido pode ser redimensionada ou aberta em janela própria.
+
 ## 1.0.1 (ainda não liberada)
 
 - Se a atualização já estiver em andamento em outra aba, a tela avisa em vez de gravar junto.

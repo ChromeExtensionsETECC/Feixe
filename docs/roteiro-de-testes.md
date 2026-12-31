@@ -20,6 +20,8 @@ Para a Supervisão marcar antes do piloto. Os testes automáticos usam páginas 
 | Conferir | Chrome | Edge | Brave |
 |---|:-:|:-:|:-:|
 | **O.S. Rápido:** no MK, com atendimento aberto, o ícone abre a ferramenta e **Gerar O.S.** monta o texto certo | | | |
+| O.S. Rápido: os outros tipos (ponto adicional, mudança de endereço, mudança de cômodo e reparo de TV) trazem contato, "cliente desde" e Maps do atendimento aberto | | | |
+| O.S. Rápido: arrastar o canto da tela muda o tamanho; o botão de janela própria leva o que foi digitado | | | |
 | O.S. Rápido: mostra o técnico da região | | | |
 | O.S. Rápido: lê o sinal no AutoISP e o telefone no Huggy e no Native | | | |
 | **MK Atalhos:** a barra aparece e os filtros funcionam | | | |

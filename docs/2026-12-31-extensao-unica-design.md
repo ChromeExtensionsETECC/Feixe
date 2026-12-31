@@ -21,7 +21,7 @@ Decidido pela Supervisão:
 
 | Ferramenta | Origem | Onde atua |
 |---|---|---|
-| O.S. Rápido | `FastOS` 0.22.0 (pasta `extensao/`) | MK, AutoISP, Huggy, Native, Service Desk |
+| O.S. Rápido | `FastOS` 0.23.0 (pasta `extensao/`) | MK, AutoISP, Huggy, Native, Service Desk |
 | MK Atalhos | `Extensao_MK` 1.0.0 | MK |
 | Huggy Modern UI | `Extensao_Huggy` 1.2.0 (pasta `extension/`) | Huggy |
 | SIP Agent Booster | `Native_Sip_Extensions` 0.8.1 (dentro do ZIP) | Native |

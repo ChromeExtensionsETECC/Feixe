@@ -24,7 +24,7 @@
 
   const FERRAMENTAS = [
     ferramenta("os-rapido", {
-      nome: "O.S. Rápido", versao: "0.22.0", config: "popup.html",
+      nome: "O.S. Rápido", versao: "0.23.0", config: "popup.html",
       descricao: "Texto da O.S. e técnico da região",
       abreEm: [...MK, ...AUTOISP, ...SERVICE_DESK], // páginas em que o ícone abre direto a tela da ferramenta
     }, [

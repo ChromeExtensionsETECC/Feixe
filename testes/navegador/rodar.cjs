@@ -109,6 +109,37 @@ async function parte(qual) {
       if (fotos) await p.foto(path.join(fotos, nome + "-os-rapido.png"), 380, 560);
       await p.fechar(); await mk.fechar();
     });
+    await cenario("O.S. Rápido: mudança de cômodo gera o texto, mesmo sem o MK aberto", async () => {
+      const p = await n.interna("ferramentas/os-rapido/popup.html");
+      assert.ok(await p.ate("document.querySelectorAll('#tipoMenu button').length === 5"));
+      await p.clicar("#abaOS");
+      await p.clicar("[data-tipo=mud_comodo]");
+      await p.ler(`document.getElementById("nome").value = "Maria Exemplo";
+        for (const [k, v] of [["dataAgendamento", "2027-01-05"], ["periodo", "Manhã"], ["solicitacao", "Sala para o quarto"]]) { const e = document.getElementById("t_" + k); e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); }
+        for (const [k, v] of [["roteador", "Comodato"], ["onu", "Comodato"], ["conseguiuContato", "Sim"], ["cienteCusto", "Sim"]]) document.querySelector('[data-k="' + k + '"] [data-v="' + v + '"]').click(); 0`);
+      if (fotos) await p.foto(path.join(fotos, nome + "-os-tipos.png"), 380, 1000);
+      await p.clicar("#tGerar");
+      assert.ok(await p.ate("/^=== O\\.S MUDANÇA DE CÔMODO ===/.test(document.getElementById('tSaida').value)"), await p.ler("document.getElementById('tErro').textContent"));
+      assert.match(await p.ler("document.getElementById('tSaida').value"), /Solicitação: Sala para o quarto[\s\S]*Atendente: Maria Exemplo/);
+      await p.fechar();
+    });
+    await cenario("O.S. Rápido: tela redimensionada cabe na altura escolhida e a janela própria abre", async () => {
+      await menu.ler("chrome.storage.local.set({ popupTam: { w: 500, h: 480 } })");
+      const p = await n.interna("ferramentas/os-rapido/popup.html");
+      assert.ok(await p.ate("document.body.classList.contains('dimensionado') && !!document.querySelector('#feixe-voltar')"));
+      const fundo = await p.ler("document.querySelector('main').getBoundingClientRect().bottom + scrollY");
+      assert.ok(fundo <= 480 && fundo > 479, `terminou em ${fundo}`); // um pixel a mais cria barra de rolagem
+      if (fotos) await p.foto(path.join(fotos, nome + "-os-tamanho.png"), 500, 480);
+      await p.ler("chrome.windows.create = (o) => { window.__janela = o.url; }; 0");
+      await p.clicar("#soltar");
+      assert.ok(await p.ate("window.__janela"));
+      const url = new URL(await p.ler("window.__janela"));
+      assert.equal(url.pathname, "/ferramentas/os-rapido/popup.html");
+      await menu.ler("chrome.storage.local.remove('popupTam')");
+      const j = await n.interna(url.pathname.slice(1) + url.search);
+      assert.ok(await j.ate("document.body.classList.contains('janela')"));
+      await j.fechar(); await p.fechar();
+    });
     await cenario("telas de opções abrem com o caminho de volta", async () => {
       for (const [id, tela] of [["mk-atalhos", "ferramentas/mk-atalhos/popup.html"], ["sip-booster", "ferramentas/sip-booster/options.html"]]) {
         const p = await n.interna(tela);
