@@ -34,6 +34,16 @@ Os PNGs têm fundo transparente e servem para barra clara e escura. Os de 16, 32
 
 A palavra foi feita com Red Hat Display Black (licença SIL OFL 1.1) e está em curvas: abre igual sem a fonte instalada.
 
+## Imagens do README e do manual
+
+Ficam em `readme/`. As que começam com `manual-` são dos passos do [manual](../docs/manual.md).
+
+- Fundo preto próprio, para valer nos temas claro e escuro. Só os títulos têm versão `-claro` e `-escuro`.
+- Títulos em Red Hat Display Black e textos em Poppins, sempre em curvas.
+- Letra de 34 px ou mais em imagem de 1280 px, para dar para ler no celular.
+- `manual-menu.svg` e `manual-tela-atualizar.svg` trazem capturas reais da Feixe, sem dados de cliente. Refaça quando a tela mudar.
+- `etapas.svg` mostra a situação do projeto. Troque a cada etapa concluída.
+
 ## Cuidados
 
 - Deixe em volta da logo um espaço livre de pelo menos a largura da letra "i".
