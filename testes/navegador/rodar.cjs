@@ -1,0 +1,153 @@
+// Uso: node testes/navegador/rodar.cjs <chrome|edge|brave> [pasta para as fotos das telas]
+const fs = require("node:fs"), path = require("node:path"), assert = require("node:assert/strict");
+const { abrir } = require("./controle.cjs"), { atualizacao } = require("./atualizacao.cjs");
+const [nome = "chrome", fotos] = process.argv.slice(2);
+const EXT = path.join(__dirname, "..", "..", "extensao");
+const pagina = (a) => fs.readFileSync(path.join(__dirname, "paginas", a), "utf8");
+const MK = "https://sac.eteccnet.com.br/mk/principal", HUGGY = "https://www.huggy.app/painel";
+const NATIVE = "https://eteccnet.native-infinity.com.br/agente", HUAWEI = "http://192.168.3.1/html/index.html";
+const PAGINAS = { [MK]: "mk.html", "https://sac.eteccnet.com.br/mk/grade": "mk-grade.html", [HUGGY]: "huggy.html", [NATIVE]: "native.html", [HUAWEI]: "huawei.html" };
+const paginaPara = (url) => (PAGINAS[url] ? pagina(PAGINAS[url]) : null);
+
+// Sinal visível de que cada ferramenta está na página.
+const SINAIS = [
+  ["os-rapido", MK, "window.__etecc_loaded === true"],
+  ["os-rapido", HUGGY, "!!document.querySelector('#etecc-checklist-huggy')"],
+  ["os-rapido", NATIVE, "!!document.querySelector('#etecc-checklist-native')"],
+  ["mk-atalhos", MK, "[document, frames[0].document].flatMap((d) => [...d.querySelectorAll('button')]).some((b) => /Meus atendimentos/.test(b.textContent))"],
+  ["huggy-ui", HUGGY, "document.documentElement.hasAttribute('data-hg-theme')"],
+  ["sip-booster", NATIVE, "!!document.querySelector('#sipb-hud')"],
+  ["huawei", HUAWEI, "[...document.querySelectorAll('button')].some((b) => b.textContent === 'Apagar todos (1)')"],
+];
+const IDS = ["os-rapido", "mk-atalhos", "huggy-ui", "sip-booster", "huawei"];
+
+(async () => {
+  // Três partes independentes, cada uma no seu navegador, ao mesmo tempo.
+  const falhas = (await Promise.all([parte(1), parte(2), parte(3)])).reduce((a, b) => a + b);
+  console.log(`${nome}: ${falhas ? falhas + " falha(s)" : "tudo certo"}`);
+  process.exit(falhas ? 1 : 0);
+})().catch((e) => { console.log(`${nome}: ${e.message}`); process.exit(1); });
+
+async function parte(qual) {
+  const n = await abrir(nome, EXT, paginaPara, { liberarPastas: qual === 3 });
+  let falhas = 0;
+  const cenario = async (titulo, f) => {
+    try { await f(); console.log(`  ok     ${titulo}`); } catch (e) { falhas++; console.log(`  FALHOU ${titulo}\n         ${String(e.message).split("\n").slice(0, 6).join("\n         ")}`); }
+  };
+  try {
+    const menu = await n.interna("nucleo/menu.html?lista=1");
+    // Só clica com o menu montado: antes disso a lista ainda muda de lugar.
+    assert.ok(await menu.ate("document.getElementById('versao').textContent && document.body.classList.contains('aba')"), "o menu não montou");
+    const ligada = (id) => menu.ler(`document.getElementById("chave-${id}").getAttribute("aria-checked") === "true"`);
+    const registrados = () => menu.ler("chrome.scripting.getRegisteredContentScripts().then((l) => l.map((s) => s.id))");
+    async function ajustar(...ids) {
+      for (const id of IDS.filter((i) => i !== "huawei")) if ((await ligada(id)) !== ids.includes(id)) await menu.clicar("#chave-" + id);
+      const esperado = `Catalogo.FERRAMENTAS.filter((f) => ${JSON.stringify(ids)}.includes(f.id)).reduce((t, f) => t + f.scripts.length, 0)`;
+      assert.ok(await menu.ate(`chrome.scripting.getRegisteredContentScripts().then((l) => l.length === ${esperado})`), "registros não bateram: " + (await registrados()));
+    }
+    // Confere, em cada site, que só as ferramentas esperadas aparecem.
+    async function conferir(ids, sites = [MK, HUGGY, NATIVE, HUAWEI]) {
+      await Promise.all(sites.map(async (site) => {
+        const p = await n.aba(site), daqui = SINAIS.filter((s) => s[1] === site);
+        for (const [id, , sinal] of daqui.filter((s) => ids.includes(s[0]))) assert.ok(await p.ate(sinal), `${id} não apareceu em ${site}`);
+        if (daqui.some((s) => !ids.includes(s[0]))) await n.dorme(2200); // tempo de sobra para uma intrusa aparecer
+        for (const [id, , sinal] of daqui.filter((s) => !ids.includes(s[0]))) assert.equal(await p.ler(sinal), false, `${id} apareceu desligada em ${site}`);
+        await p.fechar();
+      }));
+    }
+
+    if (qual === 1) {
+    await cenario("primeira abertura: tudo desligado e convite para escolher", async () => {
+      for (const id of IDS) assert.equal(await ligada(id), false);
+
+      if (fotos) { const f = await n.interna("nucleo/menu.html?lista=1", { antes: "document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>document.body.classList.remove('aba'),300))" }); await n.dorme(600); await f.foto(path.join(fotos, nome + "-menu-inicio.png"), 380, 520); await f.fechar(); }
+    });
+    if (nome === "brave") await cenario("Brave como vem de fábrica: o menu avisa que falta liberar a atualização", async () => {
+      assert.ok(await menu.ate("/Falta liberar/.test(document.getElementById('situacao').textContent) && document.getElementById('verificar').textContent === 'Ver como'"));
+    });
+    await cenario("tudo desligado: nada nas páginas", () => conferir([]));
+    for (const id of ["os-rapido", "mk-atalhos", "huggy-ui", "sip-booster"]) {
+      await cenario(`só ${id}`, async () => { await ajustar(id); await conferir([id], [...new Set(SINAIS.filter((s) => s[0] === id).map((s) => s[1]))]); });
+    }
+    }
+    if (qual === 2) {
+    await cenario("Huawei: pede o acesso, liga e mostra o botão no roteador", async () => {
+      // A janela de permissão não aparece no modo invisível: aqui o acesso já foi aceito antes. A janela real entra no roteiro manual.
+      await n.painel.ler(`chrome.developerPrivate.addHostPermission("${n.xid}", "http://*/*")`);
+      await menu.clicar("#chave-huawei");
+      assert.ok(await menu.ate("document.getElementById('chave-huawei').getAttribute('aria-checked') === 'true'"), "não ligou");
+      assert.ok(await menu.ate("chrome.scripting.getRegisteredContentScripts().then((l) => l.some((s) => s.id === 'huawei-aparelhos'))"), "não registrou");
+      await conferir(["huawei"], [HUAWEI]);
+    });
+    await cenario("todas ligadas ao mesmo tempo", async () => { await ajustar(...IDS); await conferir(IDS); });
+
+    await cenario("fonte da Huggy carrega", async () => {
+      const p = await n.aba(HUGGY);
+      assert.equal(await p.ler(`document.fonts.load("16px 'Plus Jakarta Sans'").then((l) => l.map((f) => f.status).join())`), "loaded");
+      await p.fechar();
+    });
+    await cenario("mudar opção do O.S. Rápido não mexe no teclado do SIP", async () => {
+      await menu.ler("chrome.storage.sync.set({ cfg: { buttonShape: 'round' } })");
+      const p = await n.aba(NATIVE);
+      assert.ok(await p.ate("!!document.querySelector('.sipb-pip')"));
+      await p.clicar(".sipb-pip");
+      const forma = "documentPictureInPicture.window && documentPictureInPicture.window.document.documentElement.dataset.shape";
+      assert.equal(await p.ate(forma), "round", "o mini-telefone não abriu com teclado redondo");
+      await menu.ler("chrome.storage.local.set({ cfg: { ckMk: true } })");
+      await n.dorme(600);
+      assert.equal(await p.ler(forma), "round");
+      await p.fechar();
+    });
+    await cenario("ícone no MK abre o O.S. Rápido e conecta na página", async () => {
+      const mk = await n.aba(MK);
+      assert.ok(await mk.ate(SINAIS[0][2]));
+      // O ícone real não abre no modo invisível: a tela recebe a aba do MK como se fosse a ativa.
+      const p = await n.interna("nucleo/menu.html", { antes: `if (globalThis.chrome && chrome.tabs) { const q = chrome.tabs.query.bind(chrome.tabs); chrome.tabs.query = (f, cb) => { const r = q({ url: "https://sac.eteccnet.com.br/*" }); return cb ? void r.then(cb) : r; }; }` });
+      assert.ok(await p.ate("location.pathname === '/ferramentas/os-rapido/popup.html'"), "não abriu o O.S. Rápido");
+      assert.ok(await p.ate("document.getElementById('estado').textContent === 'Nenhum atendimento aberto.'"), "não conectou no MK");
+      assert.ok(await p.ler("!!document.querySelector('#feixe-voltar')"));
+      if (fotos) await p.foto(path.join(fotos, nome + "-os-rapido.png"), 380, 560);
+      await p.fechar(); await mk.fechar();
+    });
+    await cenario("telas de opções abrem com o caminho de volta", async () => {
+      for (const [id, tela] of [["mk-atalhos", "ferramentas/mk-atalhos/popup.html"], ["sip-booster", "ferramentas/sip-booster/options.html"]]) {
+        const p = await n.interna(tela);
+        assert.ok(await p.ate("!!document.querySelector('#feixe-voltar')"), id);
+        if (fotos) await p.foto(path.join(fotos, `${nome}-${id}.png`), 420, 560);
+        await p.clicar("#feixe-voltar");
+        assert.ok(await p.ate("location.pathname === '/nucleo/menu.html' && document.querySelectorAll('[role=switch]').length === 5"), id);
+        await p.fechar();
+      }
+    });
+    await cenario("desligar mantém a configuração e avisa sobre o F5", async () => {
+      await menu.ler("chrome.storage.local.set({ cor: '#ff8800' })");
+      await menu.clicar("#chave-mk-atalhos");
+      assert.ok(await menu.ate("/F5/.test(document.getElementById('aviso').textContent)"));
+      assert.equal(await menu.ler("chrome.storage.local.get('cor').then((s) => s.cor)"), "#ff8800");
+      await conferir(["os-rapido"], [MK]);
+      if (fotos) { await menu.ler("document.body.classList.remove('aba')"); await menu.foto(path.join(fotos, nome + "-menu-ligadas.png"), 380, 620); }
+    });
+    await cenario("desligar a Huawei devolve só o acesso dela", async () => {
+      const fixos = "chrome.permissions.contains({ origins: chrome.runtime.getManifest().host_permissions })";
+      assert.equal(await menu.ler(fixos), true);
+      await menu.clicar("#chave-huawei");
+      assert.ok(await menu.ate("chrome.permissions.contains({ origins: chrome.runtime.getManifest().optional_host_permissions }).then((v) => !v)"));
+      assert.equal(await menu.ler(fixos), true, "as outras ferramentas perderam o acesso aos sites delas");
+      await conferir(["os-rapido", "huggy-ui", "sip-booster"]);
+    });
+    await cenario("Huawei: acesso negado mantém desligada e explica", async () => {
+      // Aqui o pedido é trocado por uma recusa: a janela do navegador não aparece no modo invisível.
+      await menu.ler("chrome.permissions.request = async () => false; 0");
+      await menu.clicar("#chave-huawei");
+      assert.ok(await menu.ate("/continua desligada/.test(document.getElementById('aviso').textContent)"));
+      assert.equal(await ligada("huawei"), false);
+      assert.equal(await menu.ler("chrome.storage.local.get('etecc:pendente').then((s) => s['etecc:pendente'])"), null);
+    });
+    }
+    if (qual === 3) await atualizacao({ n, cenario, menu, ajustar, conferir: () => conferir(["os-rapido"], [MK]), foto: (p, a) => fotos && p.foto(path.join(fotos, `${nome}-${a}.png`), 640, 560) });
+    await cenario("nenhum erro de script nas páginas", async () => assert.deepEqual(n.erros, []));
+  } catch (e) { falhas++; console.log("  FALHOU ao preparar:", e.message); }
+  await n.fechar();
+  return falhas;
+}
+setTimeout(() => { console.log(`${nome}: passou de 60 segundos`); process.exit(1); }, 60000);

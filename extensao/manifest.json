@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Feixe",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "description": "As ferramentas do Suporte Interno ETECC em uma só extensão: ligue apenas as que você usa.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Feixe",
+    "default_popup": "nucleo/menu.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+O", "mac": "Alt+Shift+O" },
+      "description": "Abrir a Feixe"
+    }
+  },
+  "background": { "service_worker": "nucleo/background.js" },
+  "permissions": ["storage", "alarms", "notifications", "activeTab", "clipboardWrite", "scripting"],
+  "host_permissions": [
+    "https://sac.eteccnet.com.br/*",
+    "https://sac.eteccnet.com.br/mk/*",
+    "https://autoisp.eteccnet.com.br/*",
+    "https://eteccnet.native-infinity.com.br/*",
+    "https://service-desk-atualizado.vercel.app/*",
+    "https://www.huggy.app/*",
+    "https://huggy.app/*",
+    "https://*.huggy.app/*",
+    "https://*.huggy.io/*",
+    "https://firestore.googleapis.com/*",
+    "https://nominatim.openstreetmap.org/*",
+    "https://maps.app.goo.gl/*",
+    "https://goo.gl/*",
+    "https://www.google.com/*",
+    "https://raw.githubusercontent.com/ChromeExtensionsETECC/*"
+  ],
+  "optional_host_permissions": ["http://*/*"],
+  "web_accessible_resources": [
+    {
+      "resources": ["ferramentas/huggy-ui/fonts/PlusJakartaSans.woff2"],
+      "matches": ["https://*.huggy.app/*", "https://*.huggy.io/*"]
+    }
+  ]
+}

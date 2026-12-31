@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIP Agent Booster — Configurações</title>
+<style>
+:root{
+  --navy:#2d486a;--navy2:#1f3350;--orange:#f37435;--bg:#eef2f8;--card:#fff;--ink:#1f2d3f;--mut:#6b7b92;--line:#e0e7f1;
+  --field:#f7f9fc;--ok:#16a34a;--ring:rgba(45,72,106,.18);--shadow:0 1px 2px rgba(16,30,48,.06),0 8px 24px -12px rgba(16,30,48,.18);
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1622;--card:#16212f;--ink:#e6ecf5;--mut:#92a3bb;--line:#26364a;--field:#101a27;--ring:rgba(243,116,53,.25);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -12px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);min-width:420px;padding-bottom:84px}
+
+/* topo com a marca */
+.top{background:linear-gradient(135deg,var(--navy2) 0%,var(--navy) 60%,#3a5d89 100%);color:#fff;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--orange),#ffa56b 60%,transparent)}
+.top::before{content:"";position:absolute;right:-60px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(243,116,53,.35),transparent 65%)}
+.top-in{max-width:760px;margin:0 auto;padding:22px 20px 26px;display:flex;align-items:center;gap:16px;position:relative}
+.ext-ico{width:56px;height:56px;border-radius:15px;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.18);flex:none}
+.brand{min-width:0}
+.brand img.logo{height:26px;width:auto;display:block;margin-bottom:6px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.brand h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.brand p{margin:2px 0 0;color:#c5d3e6;font-size:12.5px}
+.ver{margin-left:auto;align-self:flex-start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600;white-space:nowrap}
+
+main{max-width:760px;margin:-14px auto 0;padding:0 16px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px;margin-bottom:14px}
+.card h2{margin:0 0 2px;font-size:13px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;gap:8px}
+@media (prefers-color-scheme:dark){.card h2{color:#9db8dd}}
+.card h2 i{width:26px;height:26px;border-radius:8px;background:rgba(243,116,53,.14);color:var(--orange);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:14px}
+.card .sub{margin:0 0 12px;color:var(--mut);font-size:12.5px}
+
+/* linhas com interruptor */
+.row{display:flex;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .txt{flex:1;min-width:0}
+.row .t{font-weight:600}
+.row .d{color:var(--mut);font-size:12.5px;margin-top:1px}
+.sw{position:relative;flex:none;width:44px;height:26px}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:999px;background:#cbd5e3;transition:background .18s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s}
+.sw input:checked + span{background:var(--ok)}
+.sw input:checked + span::after{transform:translateX(18px)}
+.sw input:focus-visible + span{box-shadow:0 0 0 4px var(--ring)}
+@media (prefers-color-scheme:dark){.sw span{background:#3a4a60}}
+
+/* escolha do formato dos botões */
+.shapes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.shape{position:relative;display:block;cursor:pointer}
+.shape input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.shape .box{border:2px solid var(--line);border-radius:14px;padding:14px;text-align:center;background:var(--field);transition:border-color .15s,box-shadow .15s,background .15s}
+.shape:hover .box{border-color:#b8c6da}
+.shape input:checked + .box{border-color:var(--orange);box-shadow:0 0 0 4px rgba(243,116,53,.15);background:var(--card)}
+.shape input:focus-visible + .box{box-shadow:0 0 0 4px var(--ring)}
+.pad{display:grid;grid-template-columns:repeat(3,26px);gap:6px;justify-content:center;margin-bottom:10px}
+.pad b{height:22px;background:linear-gradient(180deg,#415d84,#2d486a);border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.shape.round .pad{grid-template-columns:repeat(3,22px)}
+.shape.round .pad b{height:22px;border-radius:50%}
+.shape .n{font-weight:600}
+.shape .check{position:absolute;top:8px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--orange);color:#fff;font-size:12px;display:none;align-items:center;justify-content:center;font-weight:700}
+.shape input:checked ~ .check{display:flex}
+
+/* campos */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:6px}
+@media (max-width:560px){.grid,.shapes{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:5px}
+.f label{font-size:12px;font-weight:600;color:var(--mut)}
+.f input[type=text],.f input[type=number]{width:100%;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:inherit;outline:0;transition:border-color .15s,box-shadow .15s,background .15s}
+.f input:focus{border-color:var(--navy);box-shadow:0 0 0 4px var(--ring);background:var(--card)}
+.f input.key{font-family:ui-monospace,Consolas,monospace;font-weight:600;text-align:center;letter-spacing:.02em}
+.unit{position:relative}
+.unit input{padding-right:46px!important}
+.unit em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mut);font-size:12px;pointer-events:none}
+.hint{color:var(--mut);font-size:12px;margin:10px 0 0}
+.auto-opts{margin-top:4px;padding-top:12px;border-top:1px dashed var(--line);max-width:260px}
+
+details.card{padding:0}
+details.card summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;gap:10px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary h2{margin:0;flex:1}
+details.card summary .chev{color:var(--mut);transition:transform .2s;font-size:12px}
+details.card[open] summary .chev{transform:rotate(180deg)}
+details.card .body{padding:0 20px 18px}
+details.card summary:hover h2{color:var(--orange)}
+
+/* barra de salvar fixa */
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);box-shadow:0 -8px 24px -14px rgba(16,30,48,.3)}
+.bar-in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+#save{height:40px;padding:0 24px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--orange),#ff9a5c);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 16px -6px rgba(243,116,53,.7);transition:transform .12s,box-shadow .12s,filter .12s}
+#save:hover{filter:brightness(1.05);box-shadow:0 8px 20px -6px rgba(243,116,53,.8)}
+#save:active{transform:scale(.97)}
+#ok{color:var(--ok);font-weight:600;opacity:0;transition:opacity .2s;display:flex;align-items:center;gap:6px}
+#ok.show{opacity:1}
+.bar small{margin-left:auto;color:var(--mut);font-size:12px}
+</style></head><body>
+
+<header class="top"><div class="top-in">
+  <img class="ext-ico" src="icons/icon128.png" alt="">
+  <div class="brand">
+    <img class="logo" src="icons/logo.png" alt="Native">
+    <h1>SIP Agent Booster</h1>
+    <p>Configurações da extensão para o softphone do agente</p>
+  </div>
+  <span class="ver" id="ver">v—</span>
+</div></header>
+
+<main>
+  <section class="card">
+    <h2><i>🎨</i>Aparência</h2>
+    <p class="sub">Formato dos botões do teclado numérico do mini-telefone.</p>
+    <div class="shapes">
+      <label class="shape square"><input type="radio" name="buttonShape" value="square"><div class="box"><div class="pad"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="n">Quadrados</div></div><span class="check">✓</span></label>
+      <label class="shape round"><input type="radio" name="buttonShape" value="round"><div class="box"><div class="pad"><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="n">Redondos</div></div><span class="check">✓</span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><i>⚡</i>Recursos</h2>
+    <p class="sub">Ligue ou desligue o que você quer usar.</p>
+    <div class="row"><div class="txt"><div class="t">Indicador de qualidade da chamada</div><div class="d">Mostra RTT, jitter e perda no canto da tela.</div></div><label class="sw"><input type="checkbox" id="hud"><span></span></label></div>
+    <div class="row"><div class="txt"><div class="t">Alertas</div><div class="d">Aviso de chamada entrando e de qualidade ruim.</div></div><label class="sw"><input type="checkbox" id="alerts"><span></span></label></div>
+    <div class="row"><div class="txt"><div class="t">Atalhos de teclado</div><div class="d">Atender, desligar, mutar e abrir o mini-telefone pelo teclado.</div></div><label class="sw"><input type="checkbox" id="shortcuts"><span></span></label></div>
+    <div class="row"><div class="txt"><div class="t">Duplo clique em número</div><div class="d">Copia o número selecionado para o discador.</div></div><label class="sw"><input type="checkbox" id="clickToCall"><span></span></label></div>
+  </section>
+
+  <section class="card">
+    <h2><i>📞</i>Atendimento automático</h2>
+    <div class="row"><div class="txt"><div class="t">Atender sozinho se a chamada tocar por muito tempo</div><div class="d">Vem desligado. Vale para cada pessoa, neste navegador.</div></div><label class="sw"><input type="checkbox" id="autoAnswer"><span></span></label></div>
+    <div class="auto-opts f"><label for="autoAnswerDelay">Atender após</label><div class="unit"><input type="number" id="autoAnswerDelay" min="1" max="120"><em>segundos</em></div></div>
+    <p class="hint">Com 10 segundos, a chamada que tocar por 10 segundos é atendida no seguinte.</p>
+  </section>
+
+  <section class="card">
+    <h2><i>⌨</i>Atalhos</h2>
+    <p class="sub">Formato: Alt+A, Ctrl+Shift+H…</p>
+    <div class="grid">
+      <div class="f"><label for="k_answer">Atender</label><input type="text" class="key" id="k_answer"></div>
+      <div class="f"><label for="k_hangup">Desligar</label><input type="text" class="key" id="k_hangup"></div>
+      <div class="f"><label for="k_mute">Mudo</label><input type="text" class="key" id="k_mute"></div>
+      <div class="f"><label for="k_call">Ligar</label><input type="text" class="key" id="k_call"></div>
+      <div class="f"><label for="k_dial">Foco no discador</label><input type="text" class="key" id="k_dial"></div>
+      <div class="f"><label for="k_pip">Mini-telefone (PiP)</label><input type="text" class="key" id="k_pip"></div>
+      <div class="f"><label for="k_dump">Diagnóstico (copiar botões)</label><input type="text" class="key" id="k_dump"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><i>📊</i>Limites de alerta</h2>
+    <p class="sub">A partir de quanto a extensão avisa que a qualidade caiu.</p>
+    <div class="grid">
+      <div class="f"><label for="t_rttWarn">RTT</label><div class="unit"><input type="number" id="t_rttWarn"><em>ms</em></div></div>
+      <div class="f"><label for="t_jitterWarn">Jitter</label><div class="unit"><input type="number" id="t_jitterWarn"><em>ms</em></div></div>
+      <div class="f"><label for="t_lossWarn">Perda</label><div class="unit"><input type="number" id="t_lossWarn"><em>%</em></div></div>
+    </div>
+  </section>
+
+  <details class="card">
+    <summary><h2><i>🛠</i>Avançado: seletores CSS</h2><span class="chev">▼</span></summary>
+    <div class="body">
+      <p class="sub">Opcional. Vazio = detecção automática pelo texto do botão. Só altere se o Native mudar a tela.</p>
+      <div class="grid">
+        <div class="f"><label for="s_answer">Atender</label><input type="text" id="s_answer"></div>
+        <div class="f"><label for="s_hangup">Desligar</label><input type="text" id="s_hangup"></div>
+        <div class="f"><label for="s_mute">Mudo</label><input type="text" id="s_mute"></div>
+        <div class="f"><label for="s_call">Ligar</label><input type="text" id="s_call"></div>
+        <div class="f"><label for="s_dialInput">Campo de discagem</label><input type="text" id="s_dialInput"></div>
+      </div>
+    </div>
+  </details>
+</main>
+
+<div class="bar"><div class="bar-in">
+  <button id="save">Salvar alterações</button>
+  <span id="ok">✓ Salvo</span>
+  <small>As mudanças valem na hora, sem recarregar.</small>
+</div></div>
+<script src="options.js"></script>
+<script src="/nucleo/voltar.js"></script>
+</body></html>

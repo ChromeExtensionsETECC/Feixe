@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><title>MK fictício</title>
+<body><div class="webix_dtable" style="width:900px;height:200px">Grade de atendimentos</div>
+<script>
+  // Só o que o MK Atalhos consulta na grade Webix.
+  const grade = {
+    config: { columns: [["proc", "Processo"], ["sub", "Subprocesso"], ["res", "Resgate"], ["os", "O.S"]].map(([id, t]) => ({ id, header: [{ text: t }] })) },
+    data: { pull: { 1: { id: 1, proc: "Suporte", sub: "Em tratativa" }, 2: { id: 2, proc: "Suporte", sub: "Sem contato" } } },
+    getText: (id, c) => grade.data.pull[id][c], attachEvent() {}, count: () => 2, serialize: () => Object.values(grade.data.pull),
+    filter(f) { grade.visiveis = Object.values(grade.data.pull).filter((o) => !f || f(o)).map((o) => o.id); },
+  };
+  window.grade = grade;
+  window.webix = { $$: () => grade };
+</script></body></html>

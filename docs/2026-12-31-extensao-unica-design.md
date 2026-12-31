@@ -87,18 +87,18 @@ O pacote `dist` do FastOS não serve de origem: está sem o recurso Huawei.
 1. **Desligado é desligado:** o código da ferramenta não é carregado na página.
 2. **Configurações próprias:** desligar uma ferramenta não apaga as configurações dela.
 3. **Atendimento automático do SIP** continua desligado por padrão.
-4. **Huawei** pede acesso aos sites só quando a pessoa liga, porque o roteador pode estar em qualquer IP. As demais acessam apenas os sites que já usam hoje.
+4. **Huawei** pede acesso aos sites só quando a pessoa liga, porque o roteador pode estar em qualquer IP. O pedido é só para endereços `http://`: se cobrisse também `https://`, desligar a Huawei tiraria o acesso das outras ferramentas (visto no Chrome e no Edge). ⚠️ A confirmar: nenhum roteador atendido abre a página por `https://`. As demais acessam apenas os sites que já usam hoje.
 5. **Sem coleta nova:** nenhum dado passa a sair do navegador além do que o O.S. Rápido já consulta.
 
 ## Brave
 
-O que se sabe hoje. Nada disto foi testado: não encontrei o Brave instalado no computador em que o projeto foi escrito.
+Testado em 31/12/2026 no Brave 159.1.101.68, em perfil temporário e com páginas fictícias. Falta a escolha da pasta na janela real do Windows, a permissão depois de fechar e abrir o Brave e o uso nos sistemas reais.
 
 | Ponto | Situação | O que o projeto faz |
 |---|---|---|
-| Atualizar pela extensão | **Documentado:** o Brave bloqueia, por padrão, o acesso a pastas que os atualizadores atuais usam | Ativação guiada, uma vez por computador (ver Atualização) |
+| Atualizar pela extensão | **Confirmado:** o Brave bloqueia, por padrão, o acesso a pastas. Com a opção ligada, a atualização completa funcionou com a pasta simulada | Ativação guiada, uma vez por computador (ver Atualização) |
 | Onda dos áudios na Huggy | **Possível:** a proteção contra rastreamento altera levemente a leitura de áudio | Testar; se falhar, mostrar o player normal |
-| Mini-telefone do SIP | **Não confirmado:** depende de um recurso que cada navegador pode desligar | Testar; sem o recurso, avisar e manter o resto do SIP |
+| Mini-telefone do SIP | **Funcionou** com página fictícia: o recurso existe no Brave atual | Testar; sem o recurso, avisar e manter o resto do SIP |
 | Indicador de qualidade da chamada | **Não confirmado** | Testar com a proteção do Brave ligada |
 | Incompatibilidade notada pelo time | **Informada pela Supervisão em 31/12/2026:** a atualização pela extensão não funciona no Brave | É o primeiro teste do projeto |
 
@@ -164,12 +164,14 @@ Não há nomes globais repetidos entre os scripts. Estes pontos precisam mudar:
 
 **Obrigatória pela própria extensão, em Chrome, Edge e Brave.**
 
-- No Brave, a extensão detecta o bloqueio e mostra o passo a passo: um botão abre `brave://flags/#file-system-access-api`, a pessoa ativa a opção e reinicia o Brave. É uma vez por computador e fora de atendimento, porque o reinício fecha as abas. ⚠️ O nome da opção vem do código do O.S. Rápido e precisa ser conferido na versão atual.
+- No Brave, a extensão detecta o bloqueio e mostra o passo a passo: um botão abre `brave://flags/#file-system-access-api`, a pessoa ativa a opção e reinicia o Brave. É uma vez por computador e fora de atendimento, porque o reinício fecha as abas. Conferido no Brave 159.1.101.68: a opção se chama **File System Access API**, vem em `Default (Disabled)` e passa a valer em `Enabled`, depois de **Reiniciar**.
 - O **Modo do desenvolvedor precisa ficar ligado**. Testado no Chrome 159: com ele desligado, a extensão é desativada ao recarregar, no meio da atualização. O atualizador e o passo a passo devem avisar isso antes.
 - Essa preparação faz parte da instalação, para não aparecer só na primeira atualização.
 - A opção vale para todos os sites abertos no Brave, não só para a extensão.
 
 - Um só atualizador, com base no da Huggy: aviso no ícone, verificação a cada 6 horas e gravação na pasta escolhida.
+- Os arquivos são preparados antes e só então trocados, com o `manifest.json` por último. Se a gravação parar, a versão antiga continua e basta tentar de novo.
+- O repositório precisa estar **público**: a extensão consulta e baixa sem login. Enquanto estiver privado, "Verificar agora" mostra erro.
 - Baixa e confere o pacote inteiro antes de gravar. O `manifest.json` é gravado por último.
 - Os atualizadores antigos saem das ferramentas.
 - Cada versão fica guardada em ZIP. **Para desfazer:** extrair o ZIP anterior na mesma pasta e recarregar a extensão.

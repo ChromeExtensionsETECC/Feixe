@@ -68,9 +68,7 @@ ETECC_Ferramentas/
       background.js         eventos do navegador
       menu.html .css .js    tela de ferramentas
       voltar.js             botão "Ferramentas" nas telas das ferramentas
-      pacote.js             lê o ZIP e compara versões
-      origem.js             endereços do GitHub
-      gravador.js           confere a pasta e grava
+      atualizador.js        consulta, pacote, gravação e tela, em um arquivo só
       atualizar.html .js    tela de atualização
       marca.txt             prova que a pasta escolhida é a instalada
     ferramentas/
@@ -275,6 +273,8 @@ test("pasta de outra extensão: nada é gravado");
 - [ ] **Passo 2:** rodar → falha. **Passo 3:** implementar os módulos e o `empacotar.cjs`, que gera `pacotes/Feixe.zip` e `pacotes/vX.Y.Z/Feixe-vX.Y.Z.zip` com o `tar.exe` do Windows. **Passo 4:** rodar → passa.
 - [ ] **Passo 5:** tela `atualizar.html`: versão atual e nova, **Atualizar agora**, **Escolher outra pasta** e progresso. O pacote inteiro é baixado e validado antes de gravar. Avisos fixos: "Deixe o Modo do desenvolvedor ligado" e "Depois, aperte F5 nas páginas abertas". O pedido de permissão da pasta é a primeira espera depois do clique, para o navegador aceitar o gesto.
 - [ ] **Passo 6:** no background, conferir a versão ao iniciar e a cada 360 minutos. Havendo nova, selo `1` em `#e30613` e aviso no menu. Sem internet, manter o último resultado em silêncio; em **Verificar agora**, mostrar o erro.
+> Feito em 31/12/2026, inclusive o Passo 7, com um ajuste: `pacote.js`, `origem.js`, `gravador.js` e `atualizar.js` viraram um só `nucleo/atualizador.js`, para uma gravação interrompida nunca deixar o atualizador misturado.
+
 - [ ] **Passo 7 (Brave):** sem `showDirectoryPicker`, mostrar o passo a passo aprovado no teste, com o nome da opção como apareceu no Brave real. Incluir a mesma preparação na primeira abertura do menu.
 - [ ] **Passo 8:** commit.
 
@@ -309,6 +309,8 @@ test("pasta de outra extensão: nada é gravado");
 ### Tarefa 7: Pacote, manual e piloto
 
 **Arquivos:** criar `README.md`, `CLAUDE.md`, `CHANGELOG.md` e `docs/roteiro-de-testes.md`; atualizar a lista de projetos em `~/.claude/CLAUDE.md`.
+
+> Em 31/12/2026: Passos 2, 3 e 5 feitos e pacote 1.0.0 gerado. O manual (Passo 1) está em uma sessão própria, no ramo `manual-feixe`. A conferência do ícone na barra real foi para o roteiro de testes. Passos 6 e 7 esperam a Supervisão.
 
 - [ ] **Passo 1:** `README.md`: para que serve, instalação nos três navegadores, troca a partir das extensões antigas, atualização, volta à versão anterior, problemas comuns e quem mantém.
 - [ ] **Passo 2:** `CLAUDE.md`: estrutura, como incluir uma ferramenta no catálogo, como lançar uma versão e regras de LGPD.

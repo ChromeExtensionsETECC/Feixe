@@ -1,0 +1,83 @@
+/* Fila de Chamadas e Histórico de Chamadas (Native v2) — marca: azul #2d486a, laranja #f37435 */
+.sipb-panel { position: relative; background: #fff; }
+
+/* barra de título do painel */
+.sipb-panel > div.bg-gray-800 { background: linear-gradient(90deg, #1f2937, #243b58) !important; box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset; }
+.sipb-panel > div.bg-gray-800 span.text-white { font-weight: 600; letter-spacing: .02em; }
+
+/* cabeçalho da tabela */
+.sipb-panel .MuiTableCell-head {
+  background: #eef2f8 !important; color: #2d486a !important; border-bottom: 2px solid #d9e2ef !important;
+  padding: 10px 14px !important; font-size: 11px !important; text-transform: uppercase; letter-spacing: .07em;
+  position: sticky; top: 0; z-index: 2; box-shadow: 0 2px 4px -2px rgba(16, 30, 48, .18);
+}
+.sipb-panel .MuiTableCell-head p { font-size: 11px; font-weight: 700; }
+.sipb-panel .MuiTableCell-head svg { color: #2d486a; }
+
+/* linhas */
+.sipb-panel .MuiTableBody-root .MuiTableRow-root > td {
+  padding: 12px 14px !important; font-size: 13px; line-height: 1.25; white-space: nowrap; color: #1f2d3f; border-bottom: 1px solid #eef1f6 !important; font-variant-numeric: tabular-nums;
+  transition: background-color .12s;
+}
+.sipb-panel .MuiTableBody-root .MuiTableRow-root > td:first-child { box-shadow: inset 4px 0 0 transparent; padding-left: 16px !important; }
+/* zebra bem suave nas linhas sem cor de estado */
+.sipb-panel .MuiTableBody-root .MuiTableRow-root:nth-child(even):not(.sipb-ok):not(.sipb-miss):not(.sipb-w1):not(.sipb-w2) > td { background: #f8fafd; }
+.sipb-panel .MuiTableBody-root .MuiTableRow-root:last-child > td { border-bottom-color: #e3e9f2 !important; }
+.sipb-panel .MuiTableBody-root .MuiTableRow-root:hover > td { background: #eef3fa; }
+
+/* coluna da fila (Suporte, Comercial…) */
+.sipb-panel td.sipb-fila { font-weight: 600; color: #2d486a; }
+
+/* histórico: o Native pinta a linha de rosa (perdida/abandonada); aqui vira um vermelho suave com faixa lateral */
+.sipb-panel .MuiTableRow-root.sipb-miss > td { background: #fdeeee !important; }
+.sipb-panel .MuiTableRow-root.sipb-miss > td:first-child { box-shadow: inset 4px 0 0 #ef4444; }
+.sipb-panel .MuiTableRow-root.sipb-miss:hover > td { background: #fbdede !important; }
+.sipb-panel .MuiTableRow-root.sipb-miss > td.sipb-dur { color: #b91c1c; font-weight: 600; }
+.sipb-panel .MuiTableRow-root.sipb-ok > td { background: #f1faf3 !important; }
+.sipb-panel .MuiTableRow-root.sipb-ok > td:first-child { box-shadow: inset 4px 0 0 #22c55e; }
+.sipb-panel .MuiTableRow-root.sipb-ok:hover > td { background: #e3f5e8 !important; }
+
+/* fila: destaque pelo tempo de espera (limites no lists.js) */
+.sipb-panel .MuiTableRow-root.sipb-w1 > td { background: #fff8ec !important; }
+.sipb-panel .MuiTableRow-root.sipb-w1 > td:first-child { box-shadow: inset 4px 0 0 #f59e0b; }
+.sipb-panel .MuiTableRow-root.sipb-w1 > td.sipb-wait { color: #b45309; font-weight: 700; }
+.sipb-panel .MuiTableRow-root.sipb-w2 > td { background: #fff1f0 !important; }
+.sipb-panel .MuiTableRow-root.sipb-w2 > td:first-child { box-shadow: inset 4px 0 0 #ef4444; }
+.sipb-panel .MuiTableRow-root.sipb-w2 > td.sipb-wait { color: #b91c1c; font-weight: 700; }
+
+/* estado vazio */
+.sipb-panel .MuiTableContainer-root { position: relative; }
+.sipb-panel.sipb-empty .MuiTableContainer-root::after {
+  position: absolute; left: 0; right: 0; top: 90px; text-align: center; padding: 0 24px;
+  font: 14px system-ui, -apple-system, "Segoe UI", sans-serif; color: #8d9bb0;
+}
+.sipb-panel.sipb-q.sipb-empty .MuiTableContainer-root::after { content: "Nenhuma chamada aguardando na fila"; }
+.sipb-panel.sipb-h.sipb-empty .MuiTableContainer-root::after { content: "Nenhuma chamada no histórico"; }
+
+/* paginação */
+.sipb-panel > div.border-t {
+  background: linear-gradient(180deg, #fbfcfe, #f3f6fb); border-top: 1px solid #dfe6f0 !important;
+  padding: 8px 12px; box-shadow: 0 -2px 6px -4px rgba(16, 30, 48, .15);
+}
+.sipb-panel > div.border-t > div { gap: 14px !important; }
+.sipb-panel > div.border-t button.rounded-full {
+  width: 34px; height: 34px; min-width: 34px; min-height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: #fff; color: #2d486a; border: 1px solid #d3dce8; font-weight: 600;
+  box-shadow: 0 1px 2px rgba(16, 30, 48, .10); transition: background-color .12s, border-color .12s, box-shadow .12s;
+}
+.sipb-panel > div.border-t button.rounded-full:not(.bg-nativeBlue):not(:disabled):hover { background: #eef3fa; border-color: #2d486a; box-shadow: 0 2px 6px rgba(45, 72, 106, .18); }
+.sipb-panel > div.border-t button.rounded-full:disabled { opacity: .4; box-shadow: none; background: #f3f6fb; }
+/* página atual */
+.sipb-panel > div.border-t button.rounded-full.bg-nativeBlue {
+  background: linear-gradient(135deg, #2d486a, #3d6190) !important; color: #fff; border-color: #2d486a;
+  box-shadow: 0 3px 8px rgba(45, 72, 106, .40), 0 0 0 3px rgba(243, 116, 53, .22);
+}
+.sipb-panel > div.border-t select {
+  appearance: none; -webkit-appearance: none; height: 34px; padding: 0 30px 0 14px !important; border-radius: 17px; border: 1px solid #d3dce8; background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%232d486a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center; background-size: 10px;
+  color: #2d486a; font-weight: 600; font-size: 12px; cursor: pointer; box-shadow: 0 1px 2px rgba(16, 30, 48, .10);
+  transition: border-color .12s, box-shadow .12s;
+}
+.sipb-panel > div.border-t select:hover { border-color: #2d486a; }
+.sipb-panel > div.border-t select:focus { outline: 0; border-color: #2d486a; box-shadow: 0 0 0 3px rgba(45, 72, 106, .15); }

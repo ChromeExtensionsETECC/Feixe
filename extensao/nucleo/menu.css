@@ -1,0 +1,26 @@
+:root { --vermelho: #e30613; --fundo: #0a0a0b; --linha: #2a2a2e; --texto: #f4f4f5; --apoio: #b4b4bb; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { width: 380px; margin: 0; background: var(--fundo); color: var(--texto); font: 14px/1.45 "Red Hat Display", Poppins, "Segoe UI", system-ui, sans-serif; }
+body.aba { width: auto; max-width: 560px; margin: 32px auto; }
+header { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 12px; }
+#versao { color: var(--apoio); font-size: 12px; }
+#inicio { margin: 0; padding: 0 16px 12px; font-size: 15px; font-weight: 600; }
+ul { list-style: none; margin: 0; padding: 0; border-block: 1px solid var(--linha); }
+li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+li + li { border-top: 1px solid var(--linha); }
+.texto { flex: 1; min-width: 0; }
+.nome { font-weight: 600; }
+.descricao, .recurso { color: var(--apoio); font-size: 13px; }
+.erro { color: #ff8a92; font-size: 13px; }
+.opcoes { color: var(--texto); font-size: 13px; text-underline-offset: 3px; }
+button[role=switch] { flex: none; position: relative; width: 44px; height: 24px; padding: 0; border: 1px solid #77777f; border-radius: 12px; background: #2a2a2e; cursor: pointer; }
+button[role=switch]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+button[role=switch][aria-checked=true] { background: var(--vermelho); border-color: var(--vermelho); }
+button[role=switch][aria-checked=true]::after { transform: translateX(20px); }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+#aviso { min-height: 20px; margin: 0; padding: 12px 16px; font-size: 13px; }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--linha); font-size: 13px; }
+footer button { flex: none; padding: 6px 10px; border: 1px solid #77777f; border-radius: 6px; background: transparent; color: var(--texto); font: inherit; cursor: pointer; }
+footer.nova button { border-color: var(--vermelho); background: var(--vermelho); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { button[role=switch]::after { transition: none; } }
