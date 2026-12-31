@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Teste de atualização ETECC</title>
+<style>
+  body { margin: 0; background: #0a0a0b; color: #f4f4f5; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  p { margin: 0 0 12px; }
+  section { border: 1px solid #333338; border-radius: 10px; padding: 16px; margin-top: 16px; }
+  button { font: inherit; font-weight: 600; padding: 10px 16px; border: 1px solid #66666e; border-radius: 8px; background: #1c1c20; color: #fff; cursor: pointer; }
+  button.principal { background: #e30613; border-color: #e30613; }
+  button:disabled { opacity: .5; cursor: default; }
+  button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 12px; font: 14px/1.5 Consolas, monospace; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Teste de atualização</h1>
+  <p>Versão instalada: <strong id="versao"></strong></p>
+
+  <section id="bloqueado" hidden>
+    <h2>O acesso a pastas está bloqueado neste navegador</h2>
+    <p>Salve o que estiver fazendo: o último passo reinicia o navegador e recarrega as abas.</p>
+    <ol>
+      <li>Clique em <strong>Abrir a opção</strong>.</li>
+      <li>Em <strong>File System Access API</strong>, troque para <strong>Enabled</strong>.</li>
+      <li>Clique no botão de reiniciar que aparece embaixo.</li>
+      <li>Volte aqui pelo ícone da extensão.</li>
+    </ol>
+    <button id="flags" class="principal">Abrir a opção</button>
+  </section>
+
+  <section id="liberado" hidden>
+    <h2>Atualizar pela extensão</h2>
+    <p>Na primeira vez, escolha a pasta <strong>extensao</strong> que você carregou no navegador e permita a edição.</p>
+    <button id="atualizar" class="principal">Atualizar agora</button>
+    <button id="trocar">Escolher outra pasta</button>
+  </section>
+
+  <p id="aviso" role="status" style="margin-top:16px"></p>
+
+  <section>
+    <h2>Resultado</h2>
+    <pre id="relatorio"></pre>
+    <button id="copiar">Copiar resultado</button>
+  </section>
+</main>
+<script src="atualizador.js"></script>
+<script src="teste.js"></script>
+</body>
+</html>

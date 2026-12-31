@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "TESTE - Atualização ETECC",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "description": "Teste descartável: confere se a extensão consegue se atualizar sozinha neste navegador.",
+  "host_permissions": ["https://raw.githubusercontent.com/ChromeExtensionsETECC/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Teste de atualização ETECC" }
+}
