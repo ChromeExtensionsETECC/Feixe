@@ -8,6 +8,7 @@ for (const [url, ligadas, esperado] of [
   ["https://sac.eteccnet.com.br/mk/x", ["mk-atalhos"], M],
   ["https://autoisp.eteccnet.com.br/", ["os-rapido"], P],
   ["https://service-desk-atualizado.vercel.app/", ["os-rapido"], P],
+  ["https://etecc-os.vercel.app/", ["os-rapido"], P],
   ["https://eteccnet.native-infinity.com.br/a", ["os-rapido", "sip-booster"], S],
   ["https://eteccnet.native-infinity.com.br/a", ["os-rapido"], null],
   ["https://www.huggy.app/a", ["os-rapido", "huggy-ui"], null],

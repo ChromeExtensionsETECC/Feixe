@@ -2,6 +2,10 @@
 
 Uma linha por mudança que o operador percebe. A versão mais nova fica em cima.
 
+## 1.2.1 (em piloto)
+
+- **O.S. Rápido:** os dados do atendimento voltam a ser preenchidos no site de O.S., que mudou para `etecc-os.vercel.app`.
+
 ## 1.2.0 (em piloto)
 
 - **Visual novo** na tela de ferramentas, na atualização e nas opções. Abertas em aba, elas ficam no centro da página.

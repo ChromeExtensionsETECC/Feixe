@@ -6,7 +6,8 @@ const EXT = path.join(__dirname, "..", "..", "extensao");
 const pagina = (a) => fs.readFileSync(path.join(__dirname, "paginas", a), "utf8");
 const MK = "https://sac.eteccnet.com.br/mk/principal", HUGGY = "https://www.huggy.app/painel";
 const NATIVE = "https://eteccnet.native-infinity.com.br/agente", HUAWEI = "http://192.168.3.1/html/index.html";
-const PAGINAS = { [MK]: "mk.html", "https://sac.eteccnet.com.br/mk/grade": "mk-grade.html", [HUGGY]: "huggy.html", [NATIVE]: "native.html", [HUAWEI]: "huawei.html" };
+const SITES_OS = ["https://etecc-os.vercel.app/", "https://service-desk-atualizado.vercel.app/"]; // endereço atual e o antigo
+const PAGINAS = { ...Object.fromEntries(SITES_OS.map((s) => [s, "servicedesk.html"])), [MK]: "mk.html", "https://sac.eteccnet.com.br/mk/grade": "mk-grade.html", [HUGGY]: "huggy.html", [NATIVE]: "native.html", [HUAWEI]: "huawei.html" };
 const paginaPara = (url) => (PAGINAS[url] ? pagina(PAGINAS[url]) : null);
 
 // Sinal visível de que cada ferramenta está na página.
@@ -81,6 +82,15 @@ async function parte(qual) {
     });
     await cenario("todas ligadas ao mesmo tempo", async () => { await ajustar(...IDS); await conferir(IDS); });
 
+    await cenario("site de O.S. recebe os dados do atendimento, no endereço atual e no antigo", async () => {
+      await menu.ler("chrome.storage.local.set({ servicedesk: { cliente: 'Cliente Exemplo', t: Date.now() } })");
+      for (const site of SITES_OS) {
+        const p = await n.aba(site);
+        assert.ok(await p.ate("document.title === 'Cliente Exemplo'", 4000), site);
+        await p.fechar();
+      }
+      await menu.ler("chrome.storage.local.remove('servicedesk')");
+    });
     await cenario("fonte da Huggy carrega", async () => {
       const p = await n.aba(HUGGY);
       assert.equal(await p.ler(`document.fonts.load("16px 'Plus Jakarta Sans'").then((l) => l.map((f) => f.status).join())`), "loaded");

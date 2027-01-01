@@ -6,7 +6,7 @@
   const MK_ATENDIMENTOS = ["https://sac.eteccnet.com.br/mk/*"];
   const NATIVE = ["https://eteccnet.native-infinity.com.br/*"];
   const AUTOISP = ["https://autoisp.eteccnet.com.br/*"];
-  const SERVICE_DESK = ["https://service-desk-atualizado.vercel.app/*"];
+  const SERVICE_DESK = ["https://etecc-os.vercel.app/*", "https://service-desk-atualizado.vercel.app/*"]; // o segundo é o endereço antigo
   const HUGGY = ["https://www.huggy.app/*", "https://*.huggy.app/*", "https://*.huggy.io/*"];
 
   const ferramenta = (id, dados, scripts) => {

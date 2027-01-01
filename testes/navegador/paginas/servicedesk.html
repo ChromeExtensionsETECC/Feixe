@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Service Desk fictício</title>
+<script>
+  // Como o site: pede o dado do atendimento à extensão e mostra o que chegar.
+  addEventListener("message", (e) => { if (e.data && e.data.source === "fastos" && e.data.type === "dados") document.title = e.data.payload.atual.cliente; });
+  setInterval(() => postMessage({ source: "servicedesk", type: "pedir" }, location.origin), 300);
+</script>
