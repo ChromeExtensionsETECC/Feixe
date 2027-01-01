@@ -7,7 +7,7 @@ A pasta local se chama `ETECC_Ferramentas`; o repositório é `ChromeExtensionsE
 
 - `extensao/nucleo/`: catálogo, liga/desliga, menu, eventos do navegador e atualizador.
 - `extensao/nucleo/telas.css`: cores, chaves animadas e telas de opções. A tela de atualização tem estilo próprio, dentro de `atualizador.js`.
-- `extensao/ferramentas/`: as cinco ferramentas. Mantenha o comportamento original; mude só o necessário para conviverem.
+- `extensao/ferramentas/`: as ferramentas. Mantenha o comportamento original; mude só o necessário para conviverem.
 - `testes/`: testes de código. `testes/navegador/`: testes com o navegador de verdade e páginas fictícias.
 - `scripts/empacotar.cjs`: gera o pacote em `pacotes/`.
 - `docs/`: projeto, plano, roteiro de testes e piloto. `marca/`: logo e regras de uso.
@@ -30,6 +30,8 @@ Rode um navegador por vez: juntos, a lentidão causa falha falsa. Depois, siga `
 - **As ferramentas dividem o mesmo armazenamento.** O O.S. Rápido usa `cfg` na área `local` e o SIP usa `cfg` na área `sync`. Todo `onChanged` confere a área e a chave. As chaves do núcleo começam com `etecc:`.
 - **Nunca recarregar a página do operador.** Só pedir o F5.
 - **Caminhos internos começam em `ferramentas/<id>/`.**
+- **TopChannel** veio do projeto `topchannel-melhorado`, recolorido para as cores do próprio site. Lá as mensagens prontas ficam ocultas; aqui o suporte usa, então continuam visíveis.
+- **TopChannel no Brave:** nada de `backdrop-filter` nas janelas de encerramento. O site já borra a página inteira ali, e a soma deixava a tela em branco. Depois de mexer no estilo, teste um encerramento no Brave.
 
 ## Incluir uma ferramenta
 

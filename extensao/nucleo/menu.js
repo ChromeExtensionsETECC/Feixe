@@ -49,7 +49,7 @@ fibras.innerHTML = `<defs><linearGradient id="luz" gradientUnits="userSpaceOnUse
 function tecer() {
   const base = fibras.getBoundingClientRect(), R = 12, PONTA = 58;
   [...linhas.values()].forEach(({ li }, i) => {
-    const r = li.getBoundingClientRect(), x = 16 + i * 6.5, y = r.top + r.height / 2 - base.top, g = fibras.querySelectorAll("g")[i];
+    const r = li.getBoundingClientRect(), x = 16 + i * 5.5, y = r.top + r.height / 2 - base.top, g = fibras.querySelectorAll("g")[i];
     for (const p of g.querySelectorAll("path")) p.setAttribute("d", `M${x} ${base.height + 4}V${y + R}A${R} ${R} 0 0 1 ${x + R} ${y}H${PONTA}`);
     g.querySelector("circle").setAttribute("cx", PONTA);
     g.querySelector("circle").setAttribute("cy", y);

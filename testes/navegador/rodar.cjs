@@ -6,8 +6,9 @@ const EXT = path.join(__dirname, "..", "..", "extensao");
 const pagina = (a) => fs.readFileSync(path.join(__dirname, "paginas", a), "utf8");
 const MK = "https://sac.eteccnet.com.br/mk/principal", HUGGY = "https://www.huggy.app/painel";
 const NATIVE = "https://eteccnet.native-infinity.com.br/agente", HUAWEI = "http://192.168.3.1/html/index.html";
+const TOPCHANNEL = "https://topchannel.etecc.com.br/login";
 const SITES_OS = ["https://etecc-os.vercel.app/", "https://service-desk-atualizado.vercel.app/"]; // endereço atual e o antigo
-const PAGINAS = { ...Object.fromEntries(SITES_OS.map((s) => [s, "servicedesk.html"])), [MK]: "mk.html", "https://sac.eteccnet.com.br/mk/grade": "mk-grade.html", [HUGGY]: "huggy.html", [NATIVE]: "native.html", [HUAWEI]: "huawei.html" };
+const PAGINAS = { ...Object.fromEntries(SITES_OS.map((s) => [s, "servicedesk.html"])), [MK]: "mk.html", "https://sac.eteccnet.com.br/mk/grade": "mk-grade.html", [HUGGY]: "huggy.html", [NATIVE]: "native.html", [HUAWEI]: "huawei.html", [TOPCHANNEL]: "topchannel.html" };
 const paginaPara = (url) => (PAGINAS[url] ? pagina(PAGINAS[url]) : null);
 
 // Sinal visível de que cada ferramenta está na página.
@@ -19,8 +20,9 @@ const SINAIS = [
   ["huggy-ui", HUGGY, "document.documentElement.hasAttribute('data-hg-theme')"],
   ["sip-booster", NATIVE, "!!document.querySelector('#sipb-hud')"],
   ["huawei", HUAWEI, "[...document.querySelectorAll('button')].some((b) => b.textContent === 'Apagar todos (1)')"],
+  ["topchannel", TOPCHANNEL, "!!document.querySelector('#formLogin .feixe-ver')"],
 ];
-const IDS = ["os-rapido", "mk-atalhos", "huggy-ui", "sip-booster", "huawei"];
+const IDS = ["os-rapido", "mk-atalhos", "huggy-ui", "sip-booster", "huawei", "topchannel"];
 
 (async () => {
   // Três partes independentes, cada uma no seu navegador, ao mesmo tempo.
@@ -47,7 +49,7 @@ async function parte(qual) {
       assert.ok(await menu.ate(`chrome.scripting.getRegisteredContentScripts().then((l) => l.length === ${esperado})`), "registros não bateram: " + (await registrados()));
     }
     // Confere, em cada site, que só as ferramentas esperadas aparecem.
-    async function conferir(ids, sites = [MK, HUGGY, NATIVE, HUAWEI]) {
+    async function conferir(ids, sites = [MK, HUGGY, NATIVE, HUAWEI, TOPCHANNEL]) {
       await Promise.all(sites.map(async (site) => {
         const p = await n.aba(site), daqui = SINAIS.filter((s) => s[1] === site);
         for (const [id, , sinal] of daqui.filter((s) => ids.includes(s[0]))) assert.ok(await p.ate(sinal), `${id} não apareceu em ${site}`);
@@ -67,7 +69,7 @@ async function parte(qual) {
       assert.ok(await menu.ate("/Falta liberar/.test(document.getElementById('situacao').textContent) && document.getElementById('verificar').textContent === 'Ver como'"));
     });
     await cenario("tudo desligado: nada nas páginas", () => conferir([]));
-    for (const id of ["os-rapido", "mk-atalhos", "huggy-ui", "sip-booster"]) {
+    for (const id of ["os-rapido", "mk-atalhos", "huggy-ui", "sip-booster", "topchannel"]) {
       await cenario(`só ${id}`, async () => { await ajustar(id); await conferir([id], [...new Set(SINAIS.filter((s) => s[0] === id).map((s) => s[1]))]); });
     }
     }
@@ -180,7 +182,7 @@ async function parte(qual) {
       }
     });
     await cenario("menu: a fibra de cada ferramenta acende só quando ela está ligada", async () => {
-      assert.ok(await menu.ate("document.querySelectorAll('#fibras g').length === 5", 3000), "sem fibras");
+      assert.ok(await menu.ate("document.querySelectorAll('#fibras g').length === 6", 3000), "sem fibras");
       assert.ok(await menu.ler("[...document.querySelectorAll('#fibras g')].every((g) => g.classList.contains('acesa') === (document.getElementById('chave-' + g.dataset.id).getAttribute('aria-checked') === 'true'))"));
     });
     await cenario("telas de opções abrem com o caminho de volta", async () => {
@@ -189,7 +191,7 @@ async function parte(qual) {
         assert.ok(await p.ate("!!document.querySelector('#feixe-voltar')"), id);
         if (fotos) await p.foto(path.join(fotos, `${nome}-${id}.png`), 1100, 760);
         await p.clicar("#feixe-voltar");
-        assert.ok(await p.ate("location.pathname === '/nucleo/menu.html' && document.querySelectorAll('[role=switch]').length === 5"), id);
+        assert.ok(await p.ate("location.pathname === '/nucleo/menu.html' && document.querySelectorAll('[role=switch]').length === 6"), id);
         await p.fechar();
       }
     });
@@ -207,7 +209,7 @@ async function parte(qual) {
       await menu.clicar("#chave-huawei");
       assert.ok(await menu.ate("chrome.permissions.contains({ origins: chrome.runtime.getManifest().optional_host_permissions }).then((v) => !v)"));
       assert.equal(await menu.ler(fixos), true, "as outras ferramentas perderam o acesso aos sites delas");
-      await conferir(["os-rapido", "huggy-ui", "sip-booster"]);
+      await conferir(["os-rapido", "huggy-ui", "sip-booster", "topchannel"]);
     });
     await cenario("Huawei: acesso negado mantém desligada e explica", async () => {
       // Aqui o pedido é trocado por uma recusa: a janela do navegador não aparece no modo invisível.

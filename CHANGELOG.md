@@ -2,6 +2,10 @@
 
 Uma linha por mudança que o operador percebe. A versão mais nova fica em cima.
 
+## 1.3.0 (em piloto)
+
+- **TopChannel 1.0.0**, a sexta ferramenta: visual novo no login, painel, conversa, listas e janelas, nas cores do próprio site; player de áudio na conversa, medidor de senha, Enter para entrar, mostrar senha e aviso de Caps Lock. A tela de login mostra as novidades da ferramenta.
+
 ## 1.2.1 (em piloto)
 
 - **O.S. Rápido:** os dados do atendimento voltam a ser preenchidos no site de O.S., que mudou para `etecc-os.vercel.app`.

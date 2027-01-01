@@ -48,7 +48,7 @@ test("ouvintes do SIP só aceitam a área sync", () => {
 });
 
 test("a versão mostrada em cada ferramenta é a do catálogo", () => {
-  const onde = { "huggy-ui": ["login.js"], "sip-booster": ["login.js", "options.js"], "os-rapido": ["popup.js"] };
+  const onde = { "huggy-ui": ["login.js"], "sip-booster": ["login.js", "options.js"], "os-rapido": ["popup.js"], "topchannel": ["login.js"] };
   for (const [id, lista] of Object.entries(onde)) for (const a of lista) {
     const achou = ler(`${id}/${a}`).match(/VERSAO_FERRAMENTA = ["']([\d.]+)["']/);
     assert.equal(achou && achou[1], FERRAMENTAS.find((f) => f.id === id).versao, `${id}/${a}`);

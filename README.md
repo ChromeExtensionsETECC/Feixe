@@ -23,7 +23,7 @@ A **Feixe** junta em uma só extensão de navegador as ferramentas que o Suporte
 
 Funciona no Chrome, no Edge e no Brave, versão **116 ou mais nova**.
 
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset="marca/readme/titulo-ferramentas-escuro.svg"><img src="marca/readme/titulo-ferramentas-claro.svg" alt="Cinco ferramentas" height="40"></picture></h2>
+<h2>Seis ferramentas</h2>
 
 | | Ferramenta | O que faz | Onde atua |
 |:---:|---|---|---|
@@ -32,6 +32,7 @@ Funciona no Chrome, no Edge e no Brave, versão **116 ou mais nova**.
 | <img src="marca/readme/ferramenta-huggy-ui.svg" alt="" width="48"> | **Huggy Modern UI** | Tema claro ou escuro e áudios | Huggy |
 | <img src="marca/readme/ferramenta-sip-booster.svg" alt="" width="48"> | **SIP Agent Booster** | Qualidade da chamada, atalhos e mini-telefone | Native |
 | <img src="marca/readme/ferramenta-huawei.svg" alt="" width="48"> | **Limpeza de roteador Huawei** | Apaga aparelhos off-line do roteador | Tela local dos AX2, AX3 e WS |
+| <img src="marca/readme/ferramenta-topchannel.svg" alt="" width="48"> | **TopChannel** | Visual novo, player de áudio e medidor de senha | TopChannel |
 
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="marca/readme/titulo-como-funciona-escuro.svg"><img src="marca/readme/titulo-como-funciona-claro.svg" alt="Liga só o que usa" height="40"></picture></h2>
 

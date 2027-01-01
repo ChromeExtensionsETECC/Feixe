@@ -1,0 +1,52 @@
+/* Tela de login do TopChannel: novidades à esquerda e formulário à direita, nas cores do próprio site.
+   Tudo depende de #formLogin; as classes jssN do site mudam a cada publicação dele, por isso a estrutura. */
+html:has(#formLogin) body { margin: 0; background: #f5f5f5; }
+#root > div:not(:has(#formLogin)) > .feixe-lado { display: none; }
+#root > div:has(#formLogin) { display: grid !important; grid-template: 1fr auto / minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; box-sizing: border-box; width: 100%; min-height: 100vh; height: auto; margin: 0; padding: 0; background: #f5f5f5; font-family: "Inter", "Roboto", system-ui, sans-serif; color: #2b363c; }
+
+/* ---------- metade esquerda ---------- */
+.feixe-lado { grid-area: 1 / 1 / 3 / 2; align-self: stretch; justify-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 40px; box-sizing: border-box; padding: 48px clamp(24px, 5vw, 72px); color: #fff;
+  background: radial-gradient(70% 55% at 0% 100%, rgba(0, 130, 101, .75), transparent 70%), radial-gradient(60% 50% at 100% 0%, rgba(41, 171, 226, .45), transparent 70%), #43525a; }
+.feixe-lado > img { width: min(340px, 80%); height: auto; filter: brightness(0) invert(1); }
+.feixe-novidades { box-sizing: border-box; width: min(440px, 100%); max-height: 55vh; overflow: auto; padding: 22px 24px; border-radius: 16px; background: #fff; color: #2b363c; box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .55); }
+.feixe-novidades h2 { margin: 0 0 14px; font-size: 18px; font-weight: 700; }
+.feixe-novidades h3 { display: flex; justify-content: space-between; margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #008265; }
+.feixe-novidades h3 span { color: #5f6b72; font-weight: 500; }
+.feixe-novidades ul { margin: 0 0 16px; padding-left: 18px; font-size: 13.5px; line-height: 1.45; }
+.feixe-novidades ul:last-child { margin-bottom: 0; }
+.feixe-novidades li { margin-bottom: 6px; }
+
+/* ---------- metade direita ---------- */
+#root > div:has(#formLogin) > div:first-child { grid-area: 1 / 2; display: flex !important; flex-direction: column; justify-content: center; align-self: center; justify-self: center; box-sizing: border-box; width: min(420px, calc(100% - 32px)); height: auto; margin: 0; padding: 36px 32px; background: #fff; border-radius: 16px; box-shadow: 0 20px 45px -28px rgba(43, 54, 60, .45); }
+#root > div:has(#formLogin) > div:first-child > div { display: block; width: 100%; max-width: none; margin: 0; padding: 0; }
+#root > div:has(#formLogin) img[alt="Sistema"] { display: none; } /* o logo já está grande, à esquerda */
+#root > div:has(#formLogin) > div:first-child::before { content: "Acesse o TopChannel"; margin: 0 0 24px; font-size: 22px; font-weight: 700; text-align: center; }
+#root > div:has(#formLogin) > div:not(.feixe-lado):last-of-type { grid-area: 2 / 2; margin: 0; padding: 16px; text-align: center; color: #5f6b72; font-size: 12px; }
+
+#formLogin { display: flex; flex-direction: column; gap: 18px; width: 100%; margin: 0; }
+#formLogin > div:not(#linksLogin):not(.MuiTextField-root) { display: flex; flex-direction: column; align-items: stretch; gap: 18px; width: 100%; margin: 0; }
+#formLogin .MuiTextField-root { display: flex; flex-direction: column; gap: 6px; width: 100%; margin: 0; }
+#formLogin .MuiInputLabel-root { position: static; transform: none !important; color: #2b363c; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; text-transform: lowercase; pointer-events: auto; }
+#formLogin .MuiInputLabel-root::first-letter { text-transform: uppercase; }
+#formLogin .MuiInputLabel-asterisk, #formLogin fieldset legend { display: none; }
+#formLogin .MuiInputLabel-root.Mui-error { color: #d32f2f; }
+#formLogin .MuiOutlinedInput-root { height: 48px; border-radius: 10px; font-family: inherit; }
+#formLogin .MuiOutlinedInput-input { box-sizing: border-box; height: 100%; padding: 0 14px; font-size: 16px; }
+#formLogin fieldset { top: 0; border: 1px solid #c6ccd0; border-radius: 10px; }
+#formLogin .MuiOutlinedInput-root.Mui-focused fieldset { border: 2px solid #008265; }
+#formLogin .MuiOutlinedInput-root.Mui-error fieldset { border-color: #d32f2f; }
+#formLogin button.MuiButton-root { width: 100%; height: 48px; margin: 0; border-radius: 10px; background: #43525a; color: #fff; box-shadow: none; font-family: inherit; font-size: 16px; font-weight: 700; text-transform: none; }
+#formLogin button.MuiButton-root:hover { background: #323e44; }
+#formLogin button.MuiButton-root:focus-visible, #formLogin .feixe-ver:focus-visible, #linksLogin a:focus-visible { outline: 2px solid #008265; outline-offset: 2px; }
+#formLogin .feixe-ver { flex: none; position: relative; z-index: 1; margin-right: 6px; padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: #5f6b72; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+#formLogin .feixe-ver:hover { background: #eef0f1; color: #2b363c; }
+#formLogin .feixe-caps { margin: -10px 0 0; color: #92400e; font-size: 13px; font-weight: 600; }
+#linksLogin { display: flex; justify-content: center; width: 100%; margin: 0; }
+#linksLogin a { color: #5f6b72; font-size: 14px; }
+
+@media (max-width: 860px) {
+  #root > div:has(#formLogin) { grid-template: auto auto 1fr / minmax(0, 1fr); }
+  #root > div:has(#formLogin) > div:first-child { grid-area: 1 / 1; margin: 24px 0; }
+  .feixe-lado { grid-area: 2 / 1; gap: 24px; padding: 32px 20px; }
+  #root > div:has(#formLogin) > div:not(.feixe-lado):last-of-type { grid-area: 3 / 1; }
+}

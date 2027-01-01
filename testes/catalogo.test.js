@@ -6,8 +6,8 @@ const EXT = path.join(__dirname, "..", "extensao");
 const { FERRAMENTAS } = require("../extensao/nucleo/catalogo.js");
 const manifest = JSON.parse(fs.readFileSync(path.join(EXT, "manifest.json"), "utf8"));
 
-test("cinco ferramentas, na ordem do menu", () =>
-  assert.deepEqual(FERRAMENTAS.map((f) => f.id), ["os-rapido", "mk-atalhos", "huggy-ui", "sip-booster", "huawei"]));
+test("seis ferramentas, na ordem do menu", () =>
+  assert.deepEqual(FERRAMENTAS.map((f) => f.id), ["os-rapido", "mk-atalhos", "huggy-ui", "sip-booster", "huawei", "topchannel"]));
 
 test("todo arquivo citado existe", () => {
   for (const f of FERRAMENTAS) {

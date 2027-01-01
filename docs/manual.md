@@ -97,6 +97,7 @@ Remova as antigas só no **fim do piloto**, quando a Supervisão avisar.
 | **Huggy Modern UI** | Não tem Opções. O tema muda em um botão na barra lateral da Huggy | Sozinho |
 | **SIP Agent Booster** | Alertas, atalhos, mini-telefone e atendimento automático (vem desligado) | Clique em **Salvar alterações** |
 | **Limpeza de roteador Huawei** | Não tem Opções | — |
+| **TopChannel** | Não tem Opções | — |
 
 ### O que o ícone abre
 
@@ -118,6 +119,14 @@ Remova as antigas só no **fim do piloto**, quando a Supervisão avisar.
 3. Clique em **Gerar O.S.** e confira o texto antes de usar.
 
 Para aumentar a tela, arraste o canto de baixo, à esquerda. Dois cliques nele voltam ao tamanho normal. O botão ao lado da engrenagem abre em janela própria.
+
+### TopChannel
+
+Visual novo no login, no painel e na conversa, player de áudio e medidor de senha.
+
+1. Ligue a chave.
+2. Aperte <kbd>F5</kbd> no TopChannel quando não houver mensagem pela metade.
+3. Se algo ficar estranho, desligue a chave, aperte <kbd>F5</kbd> e avise a Supervisão.
 
 ### Limpeza de roteador Huawei
 

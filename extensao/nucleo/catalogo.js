@@ -7,6 +7,7 @@
   const NATIVE = ["https://eteccnet.native-infinity.com.br/*"];
   const AUTOISP = ["https://autoisp.eteccnet.com.br/*"];
   const SERVICE_DESK = ["https://etecc-os.vercel.app/*", "https://service-desk-atualizado.vercel.app/*"]; // o segundo é o endereço antigo
+  const TOPCHANNEL = ["https://topchannel.etecc.com.br/*"];
   const HUGGY = ["https://www.huggy.app/*", "https://*.huggy.app/*", "https://*.huggy.io/*"];
 
   const ferramenta = (id, dados, scripts) => {
@@ -69,6 +70,13 @@
       acessoExtra: ["http://*/*"], // o roteador pode estar em qualquer IP. Só http: não pode cobrir os sites fixos (https), senão devolver este acesso tira o deles também
     }, [
       { id: "aparelhos", matches: ["http://*/html/index.html*"], js: ["huawei.js"] },
+    ]),
+    ferramenta("topchannel", {
+      nome: "TopChannel", versao: "1.0.0",
+      descricao: "Visual novo, player de áudio e medidor de senha",
+    }, [
+      { id: "tela", matches: TOPCHANNEL, js: ["changelog.js", "login.js", "chat.js", "menus.js", "senha.js"], css: ["login.css", "painel.css", "chat.css", "dialogos.css", "lista.css", "lateral.css", "compositor.css", "transferir.css", "contato.css", "volume.css", "encerrar.css", "faturas.css", "menus.css", "senha.css", "encerrando.css", "audio.css"], runAt: "document_start" },
+      { id: "audio", matches: TOPCHANNEL, js: ["audio.js"], world: "MAIN" },
     ]),
   ];
 

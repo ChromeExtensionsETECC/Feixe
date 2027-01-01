@@ -1,0 +1,75 @@
+/* TopChannel Melhorado — Listas suspensas (Select do MUI) de todo o site.
+   Posição/largura vêm de js/menus.js (ancora embaixo do campo); aqui fica só o visual. */
+
+.MuiPopover-paper:has(> ul[role="listbox"]) {
+  padding: 6px !important;
+  box-sizing: border-box;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: rgba(255, 255, 255, .94) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, .95) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 50px -16px rgba(22, 27, 29, .5), 0 0 0 1px rgba(28, 35, 38, .05) !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(28, 35, 38, .3) transparent;
+
+  /* Abrir/fechar só com fade: o Grow padrão do MUI encolhe o menu (scale) antes de sumir.
+     "backwards" na animação para não prender a opacidade e anular o fade de saída. */
+  transform: none !important;
+  transition: opacity .16s ease !important;
+  animation: tc-ov-in .15s ease-out backwards;
+}
+
+.MuiPopover-paper > ul[role="listbox"] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 !important;
+}
+
+.MuiPopover-paper > ul[role="listbox"] > li.MuiMenuItem-root {
+  min-height: 40px;
+  margin: 0 !important;
+  padding: 9px 14px !important;
+  white-space: normal !important;   /* textos longos quebram linha em vez de estourar o menu */
+  font-family: "Inter", "Roboto", system-ui, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 500;
+  line-height: 1.35 !important;
+  color: #1c2326 !important;
+  border-radius: 10px;
+  border-left: 3px solid transparent;
+  transition: background .15s, border-color .15s;
+}
+.MuiPopover-paper > ul[role="listbox"] > li.MuiMenuItem-root:hover {
+  background: rgba(0, 130, 101, .12) !important;
+  border-left-color: #008265;
+}
+.MuiPopover-paper > ul[role="listbox"] > li.MuiMenuItem-root.Mui-selected {
+  color: #fff !important;
+  background: linear-gradient(135deg, rgba(0, 130, 101, .95), rgba(73, 90, 98, .95)) !important;
+  border-left-color: #fff;
+}
+.MuiPopover-paper > ul[role="listbox"] > li.MuiMenuItem-root.Mui-selected:hover { filter: brightness(1.06); }
+.MuiPopover-paper > ul[role="listbox"] > li.MuiMenuItem-root:focus-visible { outline: 2px solid rgba(0, 130, 101, .55); outline-offset: -2px; }
+
+/* Lista sem opções (ex.: Serviço/Combo sem dados): mensagem em vez de uma barra branca vazia */
+.MuiPopover-paper > ul[role="listbox"]:empty::before {
+  content: "Nenhuma opção disponível";
+  display: block;
+  padding: 12px 14px;
+  font-family: "Inter", "Roboto", system-ui, sans-serif;
+  font-size: 12.5px;
+  font-style: italic;
+  text-align: center;
+  color: #667d89;
+  background: linear-gradient(135deg, rgba(153, 170, 179, .16), rgba(153, 170, 179, .07));
+  border: 1px dashed rgba(102, 125, 137, .35);
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .MuiPopover-paper:has(> ul[role="listbox"]) { animation: none; transition: none !important; }
+}
